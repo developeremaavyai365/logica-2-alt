@@ -1,17 +1,7 @@
-import { useEffect, useState, type ComponentType, type CSSProperties, type FormEvent } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Youtube,
-  type LucideIcon,
-} from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react';
 import { offices, socials } from '../data';
+import { SOCIAL_ICONS } from './SocialIcons';
 import { useInView } from '../use-in-view';
 import { WEB3FORMS_ACCESS_KEY } from '../lib/web3forms';
 import TextField from './form/fields/TextField';
@@ -27,26 +17,9 @@ const HEAD_OFFICE = offices.find((o) => o.label === 'Head Office') ?? offices[0]
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
-/** The X (formerly Twitter) logo, which the icon set does not have. */
-function XLogo({ className, style }: { className?: string; style?: CSSProperties; strokeWidth?: number | string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} style={style} fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-type SocialIcon = LucideIcon | ComponentType<{ className?: string; style?: CSSProperties; strokeWidth?: number | string }>;
-
-// White circle, brand colour rises from the bottom on hover, icon flips on
-// the Y axis; the row reveals one icon at a time when scrolled into view.
-const SOCIAL_ICONS: Record<string, { icon: SocialIcon; fill: string }> = {
-  Facebook: { icon: Facebook, fill: '#1877f2' },
-  Instagram: { icon: Instagram, fill: '#d6249f' },
-  LinkedIn: { icon: Linkedin, fill: '#0a66c2' },
-  X: { icon: XLogo, fill: '#000000' },
-  YouTube: { icon: Youtube, fill: '#ff0000' },
-};
+// "Follow us": white circles, the brand colour rises from the bottom on
+// hover and the icon flips on the Y axis; the row reveals one icon at a
+// time when scrolled into view.
 
 /** The three direct ways to reach the company, each a card that acts. */
 const CHANNELS: { icon: LucideIcon; label: string; value: string; href: string; external?: boolean }[] = [
