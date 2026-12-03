@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type ComponentType, type CSSProperties, type FormEvent } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,8 +8,7 @@ import {
   Mail,
   MapPin,
   Phone,
-  Share2,
-  Twitter,
+  Youtube,
   type LucideIcon,
 } from 'lucide-react';
 import { offices, socials } from '../data';
@@ -28,14 +27,25 @@ const HEAD_OFFICE = offices.find((o) => o.label === 'Head Office') ?? offices[0]
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
+/** The X (formerly Twitter) logo, which the icon set does not have. */
+function XLogo({ className, style }: { className?: string; style?: CSSProperties; strokeWidth?: number | string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} style={style} fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+type SocialIcon = LucideIcon | ComponentType<{ className?: string; style?: CSSProperties; strokeWidth?: number | string }>;
+
 // White circle, brand colour rises from the bottom on hover, icon flips on
 // the Y axis; the row reveals one icon at a time when scrolled into view.
-const SOCIAL_ICONS: Record<string, { icon: LucideIcon; fill: string }> = {
-  Facebook: { icon: Facebook, fill: '#3b5999' },
-  Twitter: { icon: Twitter, fill: '#1da1f2' },
+const SOCIAL_ICONS: Record<string, { icon: SocialIcon; fill: string }> = {
+  Facebook: { icon: Facebook, fill: '#1877f2' },
   Instagram: { icon: Instagram, fill: '#d6249f' },
-  LinkedIn: { icon: Linkedin, fill: '#0077b5' },
-  Pinterest: { icon: Share2, fill: '#e60023' },
+  LinkedIn: { icon: Linkedin, fill: '#0a66c2' },
+  X: { icon: XLogo, fill: '#000000' },
+  YouTube: { icon: Youtube, fill: '#ff0000' },
 };
 
 /** The three direct ways to reach the company, each a card that acts. */

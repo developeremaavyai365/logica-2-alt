@@ -93,11 +93,11 @@ export const offices: Office[] = [
 ];
 
 export const socials = [
-  { label: 'Facebook', href: 'https://facebook.com/easternlogicaofficial' },
-  { label: 'Twitter', href: 'https://twitter.com/eastern_logica' },
+  { label: 'Facebook', href: 'https://www.facebook.com/people/Logica-Infoway-Ltd/61565989765035/' },
   { label: 'Instagram', href: 'https://www.instagram.com/logicainfowayofficial/' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/easternlogicainfowayltd' },
-  { label: 'Pinterest', href: 'https://pinterest.com/eastern_logica' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/logica-infoway/' },
+  { label: 'X', href: 'https://x.com/LogicaInfoway' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@logicaInfowayofficial' },
 ];
 
 export type { Product } from './products-data';
