@@ -121,6 +121,32 @@ describe('the store product sheet', () => {
     });
   });
 
+  it('reads a spec the highlights leave out from the description', () => {
+    const { listing } = plan([
+      complete(2, 'I1', 'Black', '8806097678335', {
+        'Key highlights * 1': 'Awesome Display and Design - Infinity-O Super AMOLED display with slimmer bezels.',
+        'Key highlights * 2': 'Awesome Performance - powered by the latest 4nm Snapdragon processor with UFS 3.1 storage.',
+        'Key highlights * 4': 'Charging: 25W fast charging.',
+        'Description *': 'A vibrant 6.7-inch Super AMOLED 120Hz display, a 4nm Snapdragon processor (Snapdragon 6 Gen 3) and a 5000mAh battery.',
+      }),
+    ]).toCreate[0];
+    const spec = Object.fromEntries(listing.specs.map((s) => [s.label, s.value]));
+    expect(spec).toMatchObject({ 'Display Size': '6.7 inch', Processor: 'Snapdragon 6 Gen 3', 'Battery Capacity': '5000 mAh' });
+    expect(listing.status).toBe('ACTIVE');
+  });
+
+  it('puts a complete listing live when its text never gives one spec, and says so', () => {
+    const p = plan([
+      complete(2, 'I1', 'Black', '8806097678335', {
+        'Key highlights * 4': 'Charging: USB-C and MagSafe.',
+        'Description *': 'A phone with a 6.7-inch display.',
+      }),
+    ]);
+    expect(p.toCreate[0].listing.status).toBe('ACTIVE');
+    expect(p.toCreate[0].listing.specs.some((s) => s.label === 'Battery Capacity')).toBe(false);
+    expect(p.issues.some((i) => i.severity === 'warning' && /never gives the Battery Capacity/.test(i.message))).toBe(true);
+  });
+
   it('adds a half-filled row as Not live yet, titled from its stock description', () => {
     const p = plan([row(2, { 'Product ID': 'I1022284', SKU: 'Mobile Set REDMI 15C 5G  8GB 128GB MOONLIGHT BLUE', 'Brand *': 'REDMI', 'Selling price (₹) *': 22499, 'Live Units ': 1 })]);
     expect(p.issues.filter((i) => i.severity === 'error')).toEqual([]);
@@ -177,6 +203,10 @@ describe('reading specs from words', () => {
     expect(chipName('Powered by an Octa-core T8300 5G processor')).toBe('T8300');
     expect(chipName('Exynos 1480 with 8GB')).toBe('Exynos 1480');
     expect(chipName('no chip here')).toBeNull();
+    expect(chipName('Apple A18 chip with 6-core CPU')).toBe('A18');
+    expect(chipName('A19 Pro chip')).toBe('A19 Pro');
+    expect(chipName('The Samsung Galaxy Tab A11+ Wi-Fi in Gray')).toBeNull();
+    expect(chipName('a 4nm Snapdragon processor (Snapdragon 6 Gen 3)')).toBe('Snapdragon 6 Gen 3');
   });
 
   it('reads RAM and storage from the variant or the stock description', () => {
@@ -202,6 +232,19 @@ describe('reading specs from words', () => {
   it('reads the camera from the heading when only the heading gives it', () => {
     const s = specsFromHighlights('Motorola', ['50MP AI Rear Camera: Capture detailed photos with enhanced clarity and vibrant colors']);
     expect(s.primaryCamera).toBe('50 MP');
+  });
+
+  it('does not take a front camera from the next sentence', () => {
+    const s = specsFromHighlights('Samsung', [
+      'Awesome Camera - Triple camera setup includes 50MP main camera with OIS. It is paired with 5MP ultra wide angle lens and 2MP macro lens for detailed shots. The Front Camera supports Super HDR video.',
+    ]);
+    expect(s.primaryCamera).toBe('50 MP + 5 MP + 2 MP');
+    expect(s.secondaryCamera).toBeNull();
+  });
+
+  it('gives the cores and speed when the chip is not named', () => {
+    const s = specsFromHighlights('Redmi', ['Everyday Performance & Storage: Powered by an octa-core processor (up to 1.8 GHz) paired with 3 GB RAM.']);
+    expect(s.processor).toBe('Octa-core, up to 1.8 GHz');
   });
 
   it('writes SAP capitals as a shop does', () => {

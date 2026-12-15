@@ -231,7 +231,10 @@ export function specsFromHighlights(brand: string, highlights: string[]) {
   const cm = /(\d+(?:\.\d+)?)\s?cm/i.exec(displayLine);
   const display = inches ? `${cm ? `${cm[1]} cm (${inches[1]} inch)` : `${inches[1]} inch`}` : null;
 
-  const processor = chipName(about(/processor|performance|chip|chipset/i)) ?? chipName(all);
+  // A chip by name, or failing that the cores and speed the sheet gives
+  // ("an octa-core processor (up to 1.8 GHz)" → "Octa-core, up to 1.8 GHz").
+  const cores = /\b(octa|hexa|quad)[\s-]core\b[^.|]{0,40}?(?:up to\s*)?(\d(?:\.\d+)?)\s?GHz/i.exec(all);
+  const processor = chipName(about(/processor|performance|chip|chipset/i)) ?? chipName(all) ?? (cores ? `${cores[1].charAt(0).toUpperCase()}${cores[1].slice(1).toLowerCase()}-core, up to ${cores[2]} GHz` : null);
 
   // Battery: its mAh, or for a phone that gives none (iPhone) its video
   // playback time.
@@ -257,7 +260,9 @@ export function specsFromHighlights(brand: string, highlights: string[]) {
   const frontMp: string[] = [];
   figures.forEach((m, i) => {
     const until = figures[i + 1]?.index ?? body.length;
-    const after = body.slice(m.index! + m[0].length, Math.min(until, m.index! + m[0].length + 45));
+    // Only to the end of its sentence: "2MP macro lens for detailed shots.
+    // The Front Camera supports…" is not a 2MP front camera.
+    const after = body.slice(m.index! + m[0].length, Math.min(until, m.index! + m[0].length + 45)).split(/\.\s|;/)[0];
     (/front|selfie/i.test(after) ? frontMp : rearMp).push(`${Number(m[1])} MP`);
   });
   const primaryCamera = rearMp.length ? rearMp.join(' + ') : null;
@@ -272,12 +277,31 @@ export function specsFromHighlights(brand: string, highlights: string[]) {
   return { display, processor, batteryCapacity, primaryCamera, secondaryCamera, os, osVersion, ram };
 }
 
+/** The specs from the highlights, and from the description for any the
+ *  highlights do not give ("a vibrant 6.7-inch Super AMOLED display", "a
+ *  5000mAh battery"), or give only as a bare chip maker ("the latest 4nm
+ *  Snapdragon processor" when the description names "Snapdragon 6 Gen 3"). */
+export function specsWithDescription(brand: string, highlights: string[], description: string) {
+  const fromHighlights = specsFromHighlights(brand, highlights);
+  if (!description.trim()) return fromHighlights;
+  const fromDescription = specsFromHighlights(brand, [description]);
+  const merged = { ...fromHighlights };
+  for (const k of Object.keys(merged) as (keyof typeof merged)[]) {
+    if (merged[k] == null && fromDescription[k] != null) (merged as Record<string, unknown>)[k] = fromDescription[k];
+  }
+  const bare = merged.processor && !/\s/.test(merged.processor);
+  if (bare && fromDescription.processor?.toLowerCase().startsWith(`${merged.processor!.toLowerCase()} `)) merged.processor = fromDescription.processor;
+  return merged;
+}
+
 /** The chip's name in a sentence: "Snapdragon 8 Elite", "Dimensity 7300-Max",
  *  "Helio G99", "Exynos 1480", "Tensor G4", "A16 Bionic", "T8300". The words
- *  after the maker's name are taken while they are part of the name. */
+ *  after the maker's name are taken while they are part of the name. Where
+ *  the maker is named more than once ("a 4nm Snapdragon processor
+ *  (Snapdragon 6 Gen 3)"), the fullest name wins. */
 export function chipName(text: string): string | null {
-  const start = /\b(snapdragon|dimensity|helio|exynos|tensor|unisoc|kirin)\b/i.exec(text);
-  if (start) {
+  let best: string[] | null = null;
+  for (const start of text.matchAll(/\b(snapdragon|dimensity|helio|exynos|tensor|unisoc|kirin)\b/gi)) {
     const words = text.slice(start.index).split(/[\s,;()|:]+/);
     const name = [words[0]];
     for (const w of words.slice(1)) {
@@ -286,10 +310,15 @@ export function chipName(text: string): string | null {
       else break;
       if (name.length >= 5) break;
     }
-    const brand = name[0].charAt(0).toUpperCase() + name[0].slice(1).toLowerCase();
-    return [brand, ...name.slice(1)].join(' ');
+    if (!best || name.length > best.length) best = name;
   }
-  const apple = /\b(A\d{2})(?:\s+(Bionic|Pro))?\b/.exec(text);
+  if (best) {
+    const brand = best[0].charAt(0).toUpperCase() + best[0].slice(1).toLowerCase();
+    return [brand, ...best.slice(1)].join(' ');
+  }
+  // Apple's chips only where they are called one ("A16 Bionic", "A19 Pro
+  // chip", "A18 chip"), not a model name like "Galaxy Tab A11+" or "A07".
+  const apple = /\b(A1\d)\s+(Bionic|Pro)\b/.exec(text) ?? /\b(A1\d)\s+chip\b/.exec(text);
   if (apple) return apple.slice(1).filter(Boolean).join(' ');
   const unisoc = /\b(T\d{3,4})\b/.exec(text);
   return unisoc ? unisoc[1] : null;
@@ -532,7 +561,7 @@ export function planStoreSheet(rows: SheetRow[], header: StoreHeader, ctx: Store
 
     // Specs: RAM and storage, then what the highlights say.
     const sizes = ramAndStorage(lead.get('variant'), sku);
-    const fromText = specsFromHighlights(brandName, lead.highlights);
+    const fromText = specsWithDescription(brandName, lead.highlights, cellString(lead.raw('description')));
     const ram = sizes.ram ?? fromText.ram;
     const storage = sizes.storage;
     if (storage && !/^(16|32|64|128|256|512) GB$|^[1-4] TB$/.test(storage)) warnings.push(`Storage "${storage}" is not a usual size: check the Variant.`);
@@ -647,7 +676,14 @@ export function planStoreSheet(rows: SheetRow[], header: StoreHeader, ctx: Store
     // (the item numbers supply price and stock); otherwise Not live yet, with
     // what it still needs.
     const wanted = group.some((r) => STATUS_WORDS[key(r.get('status'))] === 'ACTIVE');
-    const { blocking } = checkListing(next, links.length > 0, false);
+    // A spec line the sheet's text never gives (an iPhone's battery size) is
+    // left off the spec table rather than holding back a listing whose
+    // details are all filled in: the sheet has no column for it.
+    const checks = checkListing(next, links.length > 0, false);
+    const specLine = (m: string) => /^Fill in "/.test(m);
+    const blocking = checks.blocking.filter((m) => !specLine(m));
+    const unread = checks.blocking.filter(specLine).map((m) => m.replace(/^Fill in "(.*)"\.$/, '$1'));
+    if (unread.length && complete) warnings.push(`The text never gives the ${unread.join(', ')}, so the spec table leaves ${unread.length === 1 ? 'it' : 'them'} out. To show ${unread.length === 1 ? 'it' : 'them'}, add a line like "${unread[0]}: …" in Other specs.`);
     if (!complete) {
       next.status = 'DRAFT';
       missing.push('Only the item number and stock description are filled in: add the model name, colour, prices, photos and details.');
