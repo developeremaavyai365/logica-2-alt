@@ -47,6 +47,24 @@ export class ListItemsDto {
 /** Links one SAP code to a website product (and colour), or unlinks it when
  *  `productId` is null. Product ids and colour keys are the website's own
  *  slugs: lower-case letters, digits and hyphens. */
+/** The item code of one product, or one colour of it, as typed in the
+ *  product form. An empty code clears it. */
+export class SetCodeDto {
+  @IsString()
+  @MaxLength(60)
+  sapCode!: string;
+
+  @IsString()
+  @Matches(/^[a-z0-9][a-z0-9-]{0,199}$/)
+  productId!: string;
+
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsString()
+  @Matches(/^[a-z0-9][a-z0-9-]{0,39}$/)
+  colour?: string | null;
+}
+
 export class LinkItemDto {
   @IsString()
   @MaxLength(60)

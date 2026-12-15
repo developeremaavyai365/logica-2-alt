@@ -38,8 +38,13 @@ describe('product photo uploads', () => {
     expect(result).toMatchObject({ width: 800, height: 600 });
   });
 
-  it('refuses a photo under 500 pixels on a side, saying its size', async () => {
-    await expect(localStorage().save(await image(900, 450))).rejects.toThrow(/900 × 450 pixels/);
+  it('refuses a photo under 500 pixels on its longer side, saying its size', async () => {
+    await expect(localStorage().save(await image(450, 450))).rejects.toThrow(/450 × 450 pixels/);
+  });
+
+  it('takes a tall, narrow photo, such as a phone seen from the side', async () => {
+    // Kept, and shrunk to the 1,600-pixel limit on its longer side.
+    await expect(localStorage().save(await image(130, 2000))).resolves.toMatchObject({ width: 104, height: 1600 });
   });
 
   it('refuses a file that is not a photo', async () => {

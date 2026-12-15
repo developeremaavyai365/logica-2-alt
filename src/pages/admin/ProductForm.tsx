@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 import AdminShell from './AdminShell';
 import ProductHistory from './ProductHistory';
-import SkuLinker, { type LinkedCode } from './SkuLinker';
+import ItemCodes, { type LinkedCode } from './ItemCodes';
 import { HELP, HelpTip, StatusBadge } from './admin-ui';
 import { ApiError, apiFetch } from '../../lib/api-client';
 import { buildTitle, checkListing, isValidGtin, MIN_HIGHLIGHTS, pickTitleFormat, suggestHighlights, type TitleFormatRule } from '../../lib/listing-shared';
@@ -823,7 +823,7 @@ function ProductFormPage() {
                       <button
                         type="button"
                         disabled={!!lockedBySap}
-                        title={lockedBySap ? 'A SAP code is linked to this colour: unlink it on the SAP import page first.' : 'Remove this colour'}
+                        title={lockedBySap ? 'This colour has an item code: clear its Item code box first.' : 'Remove this colour'}
                         onClick={() => update({ colours: form.colours.filter((_, j) => j !== i) })}
                         className="flex h-11 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-[#6B7280] transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-[#6B7280]"
                       >
@@ -906,18 +906,19 @@ function ProductFormPage() {
           {step === 1 && (
             <>
               {/* Step 2: price and codes */}
-              <Section id="sku" icon={Link2} title="Item code (SAP)" hint="Link this product's code from SAP. Its price and stock then come from the SAP sheet, and customers can order it.">
-                <SkuLinker slug={loaded?.slug ?? null} colours={loaded?.colours ?? []} codes={sapCodes} onChanged={refreshSap} />
+              <Section id="sku" icon={Link2} title="Item code" hint="The SAP item code of each colour. The SAP sheet then keeps its price and stock up to date.">
+                <ItemCodes slug={loaded?.slug ?? null} colours={loaded?.colours ?? []} codes={sapCodes} onChanged={refreshSap} />
               </Section>
           {/* 5-7: MRP, selling price, discount */}
           <Section id="price" icon={ReceiptText} title="Price" hint="Prices include GST.">
-            {linked && (
-              <p className="mb-4 flex items-start gap-2 rounded-xl border border-[#C7D2FE] bg-[#EEF1FF] px-4 py-3 text-xs leading-relaxed text-[#374151]">
-                <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3D4FE0]" />
-                The SAP sheet sets this product's price, MRP and stock (item code above). The shop shows {rupees(shownPrice)}
-                {shownMrp ? `, MRP ${rupees(shownMrp)}` : ''}. The boxes below are used only if the SAP code is unlinked.
+            {linked ? (
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-[#F5F8FC] px-4 py-3 text-sm text-[#374151]">
+                <Link2 className="h-4 w-4 shrink-0 text-[#3D4FE0]" />
+                Price and stock come from the SAP sheet. The website shows
+                <span className="font-semibold text-[#061A40]">{rupees(shownPrice)}</span>
+                {shownMrp && shownMrp > shownPrice ? <span>(MRP {rupees(shownMrp)}, {discount}% off)</span> : null}
               </p>
-            )}
+            ) : (
             <div className="grid gap-4 sm:grid-cols-4">
               <Field label="MRP" required={!linked} help={HELP.mrp}>
                 <MoneyInput paise={form.mrpInPaise} onChange={(p) => update({ mrpInPaise: p })} disabled={linked} placeholder="e.g. 61990" />
@@ -937,6 +938,7 @@ function ProductFormPage() {
                 </select>
               </Field>
             </div>
+            )}
           </Section>
           {/* 8-10: EAN, tax, HSN */}
           <Section id="barcode" icon={Barcode} title="Barcode & tax" hint="You will find these on the box and on the purchase bill.">
@@ -972,7 +974,7 @@ function ProductFormPage() {
           {step === 2 && (
             <>
               {/* Step 3: photos */}
-          <Section id="photos" icon={ImagePlus} title="Photos" hint="In this order: main (front), back, side, diagonal, close-up. JPG, PNG or WebP, at least 500 × 500 pixels, up to 5 MB each, on a plain white background. Drag photos here, or use Add photos.">
+          <Section id="photos" icon={ImagePlus} title="Photos" hint="In this order: main (front), back, side, diagonal, close-up. JPG, PNG or WebP, at least 500 pixels on the longer side, up to 5 MB each, on a plain white background. Drag photos here, or use Add photos.">
             <PhotoStrip photos={form.gallery} onChange={(gallery) => update({ gallery })} labels={PHOTO_VIEWS} onError={photoError} />
             {photoErrors.length > 0 && (
               <ul className="mt-3 space-y-1 rounded-xl bg-red-50 px-4 py-3 text-xs font-medium text-red-700">

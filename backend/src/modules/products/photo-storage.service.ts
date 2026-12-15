@@ -70,8 +70,10 @@ export class PhotoStorageService {
     }
     // Width and height as shown, after the camera's rotation.
     const [w, h] = (meta.orientation ?? 1) >= 5 ? [meta.height ?? 0, meta.width ?? 0] : [meta.width ?? 0, meta.height ?? 0];
-    if (w < MIN_PHOTO_SIDE || h < MIN_PHOTO_SIDE) {
-      throw new BadRequestException(`This photo is ${w} × ${h} pixels. Use one at least ${MIN_PHOTO_SIDE} × ${MIN_PHOTO_SIDE}, so it stays sharp when zoomed.`);
+    // The longer side decides: a phone seen from the side is a tall, narrow
+    // photo and is still sharp when zoomed.
+    if (Math.max(w, h) < MIN_PHOTO_SIDE) {
+      throw new BadRequestException(`This photo is ${w} × ${h} pixels, too small to stay sharp when zoomed. Use one at least ${MIN_PHOTO_SIDE} pixels on its longer side.`);
     }
 
     const { data, info } = await sharp(file)

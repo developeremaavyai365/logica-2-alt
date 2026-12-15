@@ -2,11 +2,11 @@ import { BadRequestException, ConflictException, Injectable, Logger, NotFoundExc
 import { Prisma, SapImportMode } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { locateHeader } from './column-mapping';
-import { ImportPlan, largeRemovalWarning, planImport } from './import-plan';
+import { ImportPlan, fillMissingMrp, isWebsiteNameHeading, keepStoredNames, largeRemovalWarning, planImport } from './import-plan';
 import { suggestLinks } from './link-suggestions';
 import { LiveEntry, toLiveEntries } from './live-catalogue';
 import { validateRows } from './row-validator';
-import { FIELD_LABELS, ImportMode, ParsedItem, RowIssue, SapField, StoredItem } from './sap-import.types';
+import { FIELD_LABELS, ImportMode, ParsedItem, RowIssue, SapField, SheetItem, StoredItem } from './sap-import.types';
 import { readSheet, SheetReadError } from './sheet-reader';
 
 /** How much of each list goes back in a response. The counts are always
@@ -23,7 +23,7 @@ interface Analysis {
   columns: Partial<Record<SapField, string>>;
   unrecognisedHeadings: string[];
   dataRowCount: number;
-  items: ParsedItem[];
+  items: SheetItem[];
   issues: RowIssue[];
 }
 
@@ -190,7 +190,12 @@ export class SapImportService {
   private async prepare(buffer: Buffer, fileName: string, mode: ImportMode) {
     const analysis = await this.analyse(buffer, fileName);
     const existing: StoredItem[] = await this.prisma.sapItem.findMany({ select: STORED_FIELDS });
-    const plan = planImport(analysis.items, existing, mode);
+    // A row without an MRP keeps the one on file, or takes its MOP for now.
+    const { items: priced, notes } = fillMissingMrp(analysis.items, existing);
+    analysis.issues.push(...notes);
+    // A plain "Model" column (SAP's own text) does not rename what is on file.
+    const items = isWebsiteNameHeading(analysis.columns.modelName) ? priced : keepStoredNames(priced, existing);
+    const plan = planImport(items, existing, mode);
     return { analysis, existing, plan, summary: this.summarise(fileName, mode, analysis, plan, existing) };
   }
 
@@ -400,6 +405,72 @@ export class SapImportService {
     });
 
     return updated;
+  }
+
+  /** Sets the item code of one place on the website (a product, or one
+   *  colour of it), as typed in the admin's product form: the code there
+   *  before is cleared and the new one put in, together. An empty code just
+   *  clears the place. Refused, with a plain reason, when the code is not in
+   *  the SAP sheet or another product or colour already has it. */
+  async setCode(productId: string, colour: string | null, typed: string, userId: string) {
+    const wanted = typed.trim();
+    const current = await this.prisma.sapItem.findFirst({
+      where: { websiteProductId: productId, websiteColour: colour, sapCode: { not: '' } },
+      select: { sapCode: true },
+    });
+
+    let item: { sapCode: string; websiteProductId: string | null; websiteColour: string | null } | null = null;
+    if (wanted) {
+      item =
+        (await this.prisma.sapItem.findUnique({ where: { sapCode: wanted }, select: { sapCode: true, websiteProductId: true, websiteColour: true } })) ??
+        (await this.prisma.sapItem.findUnique({
+          where: { sapCode: wanted.toUpperCase() },
+          select: { sapCode: true, websiteProductId: true, websiteColour: true },
+        }));
+      if (!item) {
+        throw new NotFoundException(`Item code ${wanted} is not in the SAP sheet. Upload a SAP sheet that has it, then type it here.`);
+      }
+      if (item.sapCode === current?.sapCode) return { sapCode: item.sapCode };
+      if (item.websiteProductId && (item.websiteProductId !== productId || (item.websiteColour ?? null) !== colour)) {
+        const owner = await this.prisma.product.findUnique({ where: { slug: item.websiteProductId }, select: { name: true } });
+        const where = owner?.name ?? item.websiteProductId;
+        throw new ConflictException(
+          item.websiteProductId === productId
+            ? `Item code ${item.sapCode} is already used by another colour of this product. Clear it there first.`
+            : `Item code ${item.sapCode} is already used by "${where}". Clear it there first.`,
+        );
+      }
+    }
+    if (!item && !current) return { sapCode: null };
+
+    const next = item;
+    await this.prisma.$transaction(async (tx) => {
+      if (current) {
+        await tx.sapItem.update({ where: { sapCode: current.sapCode }, data: { websiteProductId: null, websiteColour: null } });
+        await tx.auditLog.create({
+          data: {
+            actorId: userId,
+            action: 'SAP_ITEM_UNLINKED',
+            targetType: 'SapItem',
+            targetId: current.sapCode,
+            metadata: { productId: null, colour: null, previousProductId: productId, previousColour: colour },
+          },
+        });
+      }
+      if (next) {
+        await tx.sapItem.update({ where: { sapCode: next.sapCode }, data: { websiteProductId: productId, websiteColour: colour } });
+        await tx.auditLog.create({
+          data: {
+            actorId: userId,
+            action: 'SAP_ITEM_LINKED',
+            targetType: 'SapItem',
+            targetId: next.sapCode,
+            metadata: { productId, colour, previousProductId: null, previousColour: null },
+          },
+        });
+      }
+    });
+    return { sapCode: next?.sapCode ?? null };
   }
 
   /** Suggested shop products for the codes in the feed that are not linked

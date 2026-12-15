@@ -2,8 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, ArrowRight, Check, Download, FileSpreadsheet, Loader2, Upload, X } from 'lucide-react';
 import AdminShell from './AdminShell';
 import { ApiError, apiFetch } from '../../lib/api-client';
-import SapLinker from '../../components/admin/SapLinker';
-import SapMatches from './SapMatches';
+import NotOnWebsite from './NotOnWebsite';
 
 /* The admin page for the SAP product sheet.
 
@@ -278,9 +277,9 @@ function SapImportScreen() {
 
         {catalogue && (
           <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#E5E7EB] shadow-[0_10px_30px_-12px_rgba(6,26,64,0.12)]">
-            <Stat label="Item codes from SAP" value={catalogue.inFeed} />
+            <Stat label="Item codes in the SAP sheet" value={catalogue.inFeed} />
             <Stat label="In stock" value={catalogue.inStock} />
-            <Stat label="Linked to products" value={catalogue.linked ?? 0} tone="good" />
+            <Stat label="On the website" value={catalogue.linked ?? 0} tone="good" />
           </div>
         )}
 
@@ -407,7 +406,7 @@ function SapImportScreen() {
               aside={<span className="text-xs text-[#6B7280]">{preview.totals.rows.toLocaleString('en-IN')} rows read</span>}
             >
               <div className="grid grid-cols-2 gap-px bg-[#E5E7EB] sm:grid-cols-3 lg:grid-cols-5">
-                <Stat label="New item codes" value={preview.totals.toCreate} tone="good" />
+                <Stat label="New in this sheet" value={preview.totals.toCreate} tone="good" />
                 <Stat label="Updated" value={preview.totals.toUpdate} tone="good" />
                 <Stat label="Unchanged" value={preview.totals.unchanged} />
                 <Stat label="Rows with problems" value={preview.totals.rejected} tone="bad" />
@@ -531,7 +530,7 @@ function SapImportScreen() {
 
             {preview.samples.created.length > 0 && (
               <Card
-                title="New item codes"
+                title="Item codes new in this sheet"
                 aside={
                   <span className="text-xs text-[#6B7280]">
                     showing {preview.samples.created.length} of {preview.totals.toCreate}
@@ -658,11 +657,8 @@ function SapImportScreen() {
           </>
         )}
 
-        {/* Linking codes to website products. Remounted after each applied
-            sheet so it lists the new codes. */}
-        <SapMatches refreshKey={applied?.importId ?? 'feed'} onLinked={refresh} />
-
-        <SapLinker key={applied?.importId ?? 'feed'} onChanged={refresh} />
+        {/* For information: codes no product uses yet. */}
+        <NotOnWebsite refreshKey={applied?.importId ?? 'feed'} />
 
         {/* History */}
         <Card

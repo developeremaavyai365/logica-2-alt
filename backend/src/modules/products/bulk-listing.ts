@@ -166,10 +166,10 @@ export const SPEC_PREFIX = 'Spec: ';
 
 export const MAX_BULK_ROWS = 1000;
 /** ₹1 crore: anything above is a typo, or a barcode in the price column. */
-const MAX_PRICE_RUPEES = 10_000_000;
+export const MAX_PRICE_RUPEES = 10_000_000;
 const PHOTO = /^(\/[\w\-./%]+|https?:\/\/[^\s"'<>]+)$/;
 
-const key = (heading: unknown) =>
+export const key = (heading: unknown) =>
   String(heading ?? '')
     .toLowerCase()
     .replace(/\(₹\)|\(rs\.?\)|\(inr\)|\*/g, '')
@@ -286,16 +286,16 @@ export interface BulkPlan {
    double spaces and non-breaking spaces of their own. */
 
 /** A one-line value: a line break inside it becomes a space. */
-const single = (value: unknown): string => cellString(value).replace(/\s*\n\s*/g, ' ').trim();
+export const single = (value: unknown): string => cellString(value).replace(/\s*\n\s*/g, ' ').trim();
 
 /** A value that may hold several lines, each trimmed, blank lines dropped. */
-const lines = (value: unknown): string[] =>
+export const lines = (value: unknown): string[] =>
   cellString(value)
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
 
-function cellString(value: unknown): string {
+export function cellString(value: unknown): string {
   if (value === null || value === undefined) return '';
   // Whole numbers come back as Excel stored them; a barcode is never shown
   // in scientific notation here.
@@ -305,7 +305,7 @@ function cellString(value: unknown): string {
 
 const NEW_PRODUCT = EMPTY_LISTING;
 
-const STATUS_WORDS: Record<string, Listing['status']> = {
+export const STATUS_WORDS: Record<string, Listing['status']> = {
   draft: 'DRAFT',
   active: 'ACTIVE',
   live: 'ACTIVE',

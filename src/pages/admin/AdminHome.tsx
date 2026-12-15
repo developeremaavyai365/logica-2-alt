@@ -8,7 +8,6 @@ import {
   ImageOff,
   Images,
   IndianRupee,
-  Link2,
   Link2Off,
   Loader2,
   PackageX,
@@ -89,7 +88,6 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
 function Home() {
   const { user } = useAuthStore();
   const [counts, setCounts] = useState<Counts | null>(null);
-  const [toMatch, setToMatch] = useState<number | null>(null);
   const [orders, setOrders] = useState<Record<string, number> | null>(null);
 
   useEffect(() => {
@@ -99,9 +97,6 @@ function Home() {
     apiFetch<{ counts: Record<string, number> }>('/admin/orders?tab=new')
       .then((data) => setOrders(data.counts))
       .catch(() => setOrders(null));
-    apiFetch<{ suggestions: unknown[] }>('/admin/sap-import/suggestions')
-      .then((data) => setToMatch(data.suggestions.length))
-      .catch(() => setToMatch(0));
   }, []);
 
   const todo = counts
@@ -132,20 +127,6 @@ function Home() {
               ),
             }
           : null,
-        toMatch
-          ? {
-              icon: Link2,
-              tone: 'blue' as const,
-              to: '/admin/sap-import#matches',
-              action: 'Check',
-              text: (
-                <>
-                  <strong>{plural(toMatch, 'new item code', 'new item codes')}</strong> from SAP look like products on the website. Confirm them so
-                  customers can order.
-                </>
-              ),
-            }
-          : null,
         counts['not-linked']
           ? {
               icon: Link2Off,
@@ -154,7 +135,7 @@ function Home() {
               action: 'Fix',
               text: (
                 <>
-                  <strong>{plural(counts['not-linked'], 'product', 'products')}</strong> can't be ordered yet: no item code (SAP) linked.
+                  <strong>{plural(counts['not-linked'], 'product', 'products')}</strong> can't be ordered yet: no item code.
                 </>
               ),
             }
@@ -234,6 +215,10 @@ function Home() {
           Welcome{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
         </h1>
         <p className="mt-1 text-[#6B7280]">What would you like to do today?</p>
+        <p className="mt-3 inline-flex flex-wrap items-center gap-x-1.5 rounded-xl bg-[#F5F8FC] px-3.5 py-2 text-sm text-[#374151]">
+          <strong className="text-[#061A40]">How prices work:</strong> each product colour has an item code from SAP. The SAP sheet
+          updates the price and stock for that code.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

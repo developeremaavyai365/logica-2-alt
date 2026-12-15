@@ -84,6 +84,9 @@ export interface ShopColour {
  *  the origin and maker details Indian e-commerce rules require. Only the
  *  parts filled in are sent. */
 export interface ShopInfo {
+  /** The model without the brand ("Galaxy A07 5G"): products sharing it
+   *  are versions of one phone, shown side by side on its page. */
+  modelName?: string;
   modelNumber?: string;
   inTheBox?: string;
   warranty?: { summary?: string; period?: string; serviceType?: string; covered?: string };
@@ -123,6 +126,7 @@ function infoOf(row: CatalogueRow): ShopInfo | undefined {
     covered: t(row.warrantyCovered),
   };
   const info: ShopInfo = {
+    modelName: t(row.modelName),
     modelNumber: t(row.modelNumber),
     inTheBox: t(row.inTheBox),
     warranty: Object.values(warranty).some(Boolean) ? warranty : undefined,
@@ -202,7 +206,12 @@ export function toPublicCatalogue(rows: CatalogueRow[], titleFormats: TitleForma
 }
 
 /** How many products, and when the latest of them changed. */
+/** Raised whenever the catalogue starts carrying something new (as when the
+ *  model name was added for the versions on a product page), so browsers
+ *  holding a saved copy fetch the new one even though no product changed. */
+const CATALOGUE_FORMAT = 2;
+
 export function catalogueVersion(rows: { updatedAt: Date }[]): string {
   const latest = rows.reduce((max, r) => Math.max(max, r.updatedAt.getTime()), 0);
-  return `${rows.length}-${latest}`;
+  return `f${CATALOGUE_FORMAT}-${rows.length}-${latest}`;
 }

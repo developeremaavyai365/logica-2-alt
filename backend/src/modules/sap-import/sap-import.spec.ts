@@ -2,7 +2,7 @@ import ExcelJS from 'exceljs';
 import JSZip from 'jszip';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { locateHeader, mapColumns } from './column-mapping';
-import { largeRemovalWarning, planImport } from './import-plan';
+import { fillMissingMrp, isWebsiteNameHeading, keepStoredNames, largeRemovalWarning, planImport } from './import-plan';
 import { toLiveEntries } from './live-catalogue';
 import { toNumber, validateRows } from './row-validator';
 import { SapImportService } from './sap-import.service';
@@ -399,6 +399,7 @@ function fakePrisma(initial: StoredItem[] = []) {
       },
     },
     auditLog: { create: async ({ data }: { data: Record<string, unknown> }) => audit.push(data) },
+    product: { findUnique: async ({ where }: { where: { slug: string } }) => ({ name: `Product ${where.slug}` }) },
   };
 
   const prisma = { ...tx, $transaction: async (run: (t: typeof tx) => unknown) => run(tx) };
@@ -554,5 +555,97 @@ describe('linking SAP codes to the shop', () => {
   it('reports a code that is not in the feed', async () => {
     const service = new SapImportService(fakePrisma().prisma as never);
     await expect(service.link('nope', 'hp-laptop', null, 'admin-1')).rejects.toBeInstanceOf(NotFoundException);
+  });
+});
+
+describe('typing an item code in the product form', () => {
+  const linkedStored = (sapCode: string, productId: string, colour: string | null) =>
+    ({ ...stored({ sapCode }), websiteProductId: productId, websiteColour: colour }) as StoredItem;
+
+  it('replaces the code of a colour in one step', async () => {
+    const db = fakePrisma([linkedStored('100', 'iphone-16', 'blue'), stored({ sapCode: '200' })]);
+    const service = new SapImportService(db.prisma as never);
+
+    await expect(service.setCode('iphone-16', 'blue', ' 200 ', 'admin-1')).resolves.toEqual({ sapCode: '200' });
+    expect(db.items.get('100')).toMatchObject({ websiteProductId: null, websiteColour: null });
+    expect(db.items.get('200')).toMatchObject({ websiteProductId: 'iphone-16', websiteColour: 'blue' });
+    expect(db.audit.map((a) => a.action)).toEqual(['SAP_ITEM_UNLINKED', 'SAP_ITEM_LINKED']);
+  });
+
+  it('clears the colour when the box is emptied', async () => {
+    const db = fakePrisma([linkedStored('100', 'iphone-16', 'blue')]);
+    const service = new SapImportService(db.prisma as never);
+
+    await expect(service.setCode('iphone-16', 'blue', '', 'admin-1')).resolves.toEqual({ sapCode: null });
+    expect(db.items.get('100')).toMatchObject({ websiteProductId: null });
+  });
+
+  it('keeps the old code when the new one is not in the SAP sheet', async () => {
+    const db = fakePrisma([linkedStored('100', 'iphone-16', 'blue')]);
+    const service = new SapImportService(db.prisma as never);
+
+    await expect(service.setCode('iphone-16', 'blue', '999', 'admin-1')).rejects.toThrow(/not in the SAP sheet/);
+    expect(db.items.get('100')).toMatchObject({ websiteProductId: 'iphone-16', websiteColour: 'blue' });
+  });
+
+  it('refuses a code another product already has, naming it', async () => {
+    const db = fakePrisma([linkedStored('100', 'hp-laptop', null), stored({ sapCode: '200' })]);
+    const service = new SapImportService(db.prisma as never);
+
+    await expect(service.setCode('iphone-16', 'blue', '100', 'admin-1')).rejects.toThrow(/already used by "Product hp-laptop"/);
+    expect(db.items.get('100')).toMatchObject({ websiteProductId: 'hp-laptop' });
+  });
+});
+
+describe('a stock sheet without an MRP', () => {
+  const STORE_HEADINGS = ['Store Code', 'Store Name', 'Item No.', 'Item Description', 'In Stock', 'MOP', 'Product', 'Brand', 'Model', 'RAM', 'ROM', 'COLOUR'];
+
+  it('is read: the MRP is not a required column', () => {
+    const map = mapColumns(STORE_HEADINGS);
+    expect(map.missing).toEqual([]);
+    expect(map.columns).toMatchObject({ sapCode: 2, sapName: 3, stock: 4, mop: 5 });
+    expect(map.columns.mrp).toBeUndefined();
+  });
+
+  it('leaves the MRP empty on a row, and still rejects a price that is not a number', () => {
+    const map = mapColumns(STORE_HEADINGS);
+    const { items, issues } = validateRows(
+      [
+        { rowNumber: 2, cells: [47, 'NEHRU PLACE', 'I1000444', 'Mobile Set APPLE IPHONE 15', 1, 74900, 'Mobile Set', 'APPLE', 'IPHONE 15', 0, '128GB', 'Black'] },
+        { rowNumber: 3, cells: [47, 'NEHRU PLACE', 'I1009088', 'Mobile Set VIVO Y33S', 1, 'Not in MOP list', 'Mobile Set', 'VIVO', 'Y33S', '8GB', '128GB', 'BLACK'] },
+      ],
+      map.columns,
+    );
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ sapCode: 'I1000444', mopInPaise: 74_900_00, mrpInPaise: null });
+    expect(issues.some((i) => i.rowNumber === 3 && i.severity === 'error')).toBe(true);
+  });
+
+  it('keeps the MRP on file, takes the MOP for a new code, and raises an MRP below the MOP', () => {
+    const sheet = [
+      { ...parsed({ sapCode: 'OLD', mopInPaise: 90_00 }), mrpInPaise: null },
+      { ...parsed({ sapCode: 'NEW', mopInPaise: 70_00 }), mrpInPaise: null },
+      { ...parsed({ sapCode: 'LOW', mopInPaise: 130_00 }), mrpInPaise: null },
+      parsed({ sapCode: 'GIVEN', mrpInPaise: 200_00, mopInPaise: 150_00 }),
+    ];
+    const { items, notes } = fillMissingMrp(sheet, [stored({ sapCode: 'OLD', mrpInPaise: 120_00 }), stored({ sapCode: 'LOW', mrpInPaise: 100_00 })]);
+    expect(Object.fromEntries(items.map((i) => [i.sapCode, i.mrpInPaise]))).toEqual({ OLD: 120_00, NEW: 70_00, LOW: 130_00, GIVEN: 200_00 });
+    expect(notes.map((n) => n.sapCode).sort()).toEqual(['LOW', 'NEW']);
+  });
+});
+
+describe('the name for the website', () => {
+  it('comes from a website name column, not from SAP model text', () => {
+    expect(isWebsiteNameHeading('Model Name for Website')).toBe(true);
+    expect(isWebsiteNameHeading('Website Title')).toBe(true);
+    expect(isWebsiteNameHeading('Model')).toBe(false);
+  });
+
+  it('is kept as on file when the sheet only has SAP model text', () => {
+    const items = keepStoredNames(
+      [parsed({ sapCode: 'I1', modelName: 'IPHONE 15 HIN MTP03HN/A' }), parsed({ sapCode: 'NEW', modelName: 'NEW MODEL' })],
+      [stored({ sapCode: 'I1', modelName: 'Apple iPhone 15 (Black, 128 GB)' })],
+    );
+    expect(items.map((i) => i.modelName)).toEqual(['Apple iPhone 15 (Black, 128 GB)', 'NEW MODEL']);
   });
 });

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useParams, useSearchParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, BatteryFull, Camera, Check, ChevronDown, ChevronRight, Cpu, CreditCard, HardDrive, Heart, Laptop2, Layers,
+  ArrowRight, BatteryFull, Camera, Check, ChevronDown, Cpu, CreditCard, HardDrive, Heart, Laptop2, Layers,
   MapPin, MemoryStick, Monitor, PlayCircle, RefreshCw, Share2, ShieldPlus, ShoppingCart, Smartphone, Star,
-  Store, Truck, WalletCards, Zap, type LucideIcon,
+  Truck, WalletCards, Zap, type LucideIcon,
 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -11,7 +11,7 @@ import ProductCard from '../components/ProductCard';
 import ProductGallery from '../components/ProductGallery';
 import ProductReviews from '../components/ProductReviews';
 import SectionHeading from '../components/shop/SectionHeading';
-import { categories, products, formatINR } from '../data';
+import { products, formatINR } from '../data';
 import { PRODUCT_DETAILS } from '../product-details-data';
 import { PRODUCT_GALLERY } from '../product-gallery-data';
 import { colourImages, coloursOf, findColour, productTitle } from '../product-colours';
@@ -103,8 +103,6 @@ function groupSpecs(rows: [string, string][]): { title: string; rows: [string, s
   return [...groups].filter(([, r]) => r.length).map(([title, r]) => ({ title, rows: r }));
 }
 
-/** Specifications shown before "Show all". */
-const SPECS_SHOWN = 8;
 
 /** A card with a bold DM Sans heading and an optional aside. */
 function Card({ label, aside, children, className = '' }: { label: string; aside?: ReactNode; children: ReactNode; className?: string }) {
@@ -143,8 +141,8 @@ function InfoRows({ rows }: { rows: [string, string | undefined][] }) {
         .filter((row): row is [string, string] => !!row[1])
         .map(([label, value]) => (
           <div key={label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6">
-            <dt className="text-sm text-shop-ink/55">{label}</dt>
-            <dd className="break-words text-sm leading-relaxed text-shop-ink">
+            <dt className="text-[15px] font-medium text-shop-ink/60">{label}</dt>
+            <dd className="break-words text-[15px] font-semibold leading-relaxed text-shop-ink">
               <LongText text={value} />
             </dd>
           </div>
@@ -448,19 +446,12 @@ function DeliveryCard() {
             <Zap className="mt-0.5 h-4 w-4 shrink-0 text-shop-accent" fill="currentColor" />
             <span className="text-shop-ink">
               <span className="font-semibold">{checked ? 'At your door in 1 hour' : `1-hour delivery in ${EXPRESS_DELIVERY.region}`}</span>
-              <span className="text-shop-ink/55">{checked ? ` · express in ${EXPRESS_DELIVERY.region}` : ' · enter your pincode to check'}</span>
+              <span className="text-shop-ink/55">{checked ? ` · express in ${EXPRESS_DELIVERY.region}` : ''}</span>
             </span>
           </>
         )}
       </div>
 
-      {/* Module — who sells it */}
-      <div className="flex items-center gap-3 border-t border-shop-line px-5 py-3.5 text-sm text-shop-ink">
-        <Store className="h-4 w-4 shrink-0 text-shop-ink/70" />
-        <span>
-          Sold and shipped by <span className="font-semibold">Logica Infoway</span>
-        </span>
-      </div>
     </Card>
   );
 }
@@ -493,8 +484,6 @@ export default function ProductPage() {
   const liveOffers = useLiveOffers();
   const [added, setAdded] = useState(false);
   const [shared, setShared] = useState(false);
-  const [tab, setTab] = useState('specs');
-  const [allSpecs, setAllSpecs] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const sticky = useStickyTop();
 
@@ -507,7 +496,6 @@ export default function ProductPage() {
     return <Navigate to="/shop" replace />;
   }
 
-  const category = categories.find((c) => c.slug === product.category);
   const detail = PRODUCT_DETAILS[product.id];
   const extracted = extractSpecs(product.name);
   // Where the page has colour dots, the catalogue's own colour list
@@ -552,6 +540,44 @@ export default function ProductPage() {
       },
       { replace: true },
     );
+  // The versions: products of the same brand, category and model (each a
+  // RAM and storage of it), cheapest storage first. Each keeps the colour
+  // chosen here when it comes in that colour too.
+  const modelKey = (id: string) => PRODUCT_DETAILS[id]?.info?.modelName?.trim().toLowerCase() || null;
+  const sizeOf = (id: string) => {
+    const specs = PRODUCT_DETAILS[id]?.specs ?? [];
+    const get = (re: RegExp) => specs.find(([label]) => re.test(label))?.[1]?.trim() ?? '';
+    return { ram: get(/^ram$/i), storage: get(/^(internal )?storage$/i) };
+  };
+  const gigabytes = (text: string) => {
+    const m = /([\d.]+)\s*(tb|gb)/i.exec(text);
+    return m ? Number(m[1]) * (m[2].toLowerCase() === 'tb' ? 1024 : 1) : 0;
+  };
+  const versions = (() => {
+    const key = modelKey(product.id);
+    if (!key) return [];
+    return products
+      .filter((p) => p.category === product.category && p.brand === product.brand && modelKey(p.id) === key)
+      .map((p) => {
+        const { ram, storage } = sizeOf(p.id);
+        const sameColour = colour && coloursOf(p.id).some((c) => c.key === colour.key) ? colour.key : null;
+        const priced = livePriceOf(p.id, sameColour ?? coloursOf(p.id)[0]?.key);
+        const vPrice = priced?.price ?? p.price;
+        const vMrp = priced?.mrp ?? p.mrp;
+        return {
+          id: p.id,
+          colourKey: sameColour,
+          // Storage first, then RAM: "128 GB + 8 GB", as phone shops write it.
+          label: [storage, ram].filter(Boolean).join(' + ') || p.name,
+          price: vPrice,
+          mrp: vMrp,
+          discount: vMrp && vMrp > vPrice ? Math.round(((vMrp - vPrice) / vMrp) * 100) : 0,
+          inStock: p.inStock,
+          order: gigabytes(storage) * 1000 + gigabytes(ram),
+        };
+      })
+      .sort((a, b) => a.order - b.order || a.price - b.price);
+  })();
   const wished = inWishlist(product.id);
   const info = detail?.info;
   const overviewList = detail?.overview ? overviewItems(detail.overview) : null;
@@ -571,15 +597,6 @@ export default function ProductPage() {
   const makerRows = specRows.filter(([label]) => !BOX_ROW.test(label) && !WARRANTY_ROW.test(label) && MAKER_ROW.test(label));
   const specGroups = groupSpecs(specRows.filter((row) => !boxRows.includes(row) && !warrantyRows.includes(row) && !makerRows.includes(row)));
   const specCount = specGroups.reduce((n, g) => n + g.rows.length, 0);
-  // Collapsed, the specs show whole sections up to about SPECS_SHOWN rows.
-  let shownRows = 0;
-  const shownGroups = allSpecs
-    ? specGroups
-    : specGroups.filter((g, i) => {
-        const keep = i === 0 || shownRows + g.rows.length <= SPECS_SHOWN;
-        if (keep) shownRows += g.rows.length;
-        return keep;
-      });
   const inTheBox = info?.inTheBox || boxRows.map(([, v]) => v).join(', ');
   const warrantyInfo: [string, string | undefined][] = info?.warranty
     ? [
@@ -599,15 +616,15 @@ export default function ProductPage() {
     ...makerRows.filter(([label]) => !(info?.modelNumber && /model/i.test(label)) && !(info?.countryOfOrigin && /origin/i.test(label))),
   ];
 
-  // The buttons: only the ones this product has something for.
-  const tabs = [
-    { key: 'specs', label: 'Specifications', show: specCount > 0 },
+  // Every section shown open, one under the other: only the ones this
+  // product has something for, the description first.
+  const sections = [
     { key: 'description', label: 'Description', show: !!detail?.overview },
+    { key: 'specs', label: 'Specifications', show: specCount > 0 },
     { key: 'box', label: 'In the box', show: !!inTheBox },
     { key: 'warranty', label: 'Warranty', show: warrantyInfo.some(([, v]) => !!v) },
     { key: 'maker', label: 'Manufacturer info', show: makerInfo.filter(([, v]) => !!v).length > 1 },
   ].filter((t) => t.show);
-  const activeTab = tabs.find((t) => t.key === tab)?.key ?? tabs[0]?.key;
 
   async function share() {
     const url = window.location.href;
@@ -647,7 +664,7 @@ export default function ProductPage() {
   const cartButton =
     'flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-shop-ink bg-white text-sm font-semibold text-shop-ink transition-colors duration-300 hover:bg-shop-ink hover:text-white disabled:cursor-not-allowed disabled:border-shop-line disabled:bg-shop-canvas disabled:text-shop-ink/40';
   const buyButton =
-    'flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-shop-ink text-sm font-semibold text-white transition-colors duration-300 hover:bg-shop-accent';
+    'flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-shop-deal text-sm font-bold text-shop-ink shadow-[0_4px_14px_-4px_rgba(250,176,5,0.7)] transition-colors duration-300 hover:bg-shop-deal-dark';
   const showBuyNow = !!checkout?.enabled && buyable;
 
   return (
@@ -657,31 +674,16 @@ export default function ProductPage() {
       </div>
 
       <section className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 lg:pb-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-5 flex items-center gap-2 overflow-hidden text-sm text-shop-ink/50"
-        >
-          <Link to="/shop" className="shrink-0 transition-colors hover:text-shop-ink">
-            Shop
-          </Link>
-          <ChevronRight className="h-3 w-3 shrink-0" />
-          {category && (
-            <>
-              <Link to={`/shop/${category.slug}`} className="shrink-0 transition-colors hover:text-shop-ink">
-                {category.name}
-              </Link>
-              <ChevronRight className="h-3 w-3 shrink-0" />
-            </>
-          )}
-          <span className="truncate text-shop-ink">{title}</span>
-        </nav>
-
-        {/* Photos and the full story on the left; buying on the right. On a
-            phone: photos, then buying, then the story. */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr]">
+        {/* The photos on the left stay on screen while the buying side on
+            the right scrolls past them; below both, full width, the
+            highlights and every detail. On a phone: photos, buying, story. */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           {/* Photos */}
-          <div className={`${CARD} min-w-0 p-3 lg:col-start-1 lg:row-start-1`}>
+          <div
+            ref={sticky.ref}
+            style={{ '--sticky-top': `${sticky.top}px` } as React.CSSProperties}
+            className={`${CARD} min-w-0 p-3 lg:sticky lg:top-[var(--sticky-top)] lg:self-start`}
+          >
             <ProductGallery
               key={colour?.key ?? 'all'}
               images={galleryImages}
@@ -712,19 +714,15 @@ export default function ProductPage() {
           </div>
 
           {/* Buying */}
-          <div
-            ref={sticky.ref}
-            style={{ '--sticky-top': `${sticky.top}px` } as React.CSSProperties}
-            className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[var(--sticky-top)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
-          >
+          <div className="flex min-w-0 flex-col gap-5">
             <div className={CARD}>
               {/* Module — title */}
               <div className="px-5 py-5">
-                <span className="text-sm font-semibold text-shop-accent">
-                  {product.brand}
-                  {category ? ` · ${category.name}` : ''}
-                </span>
-                <h1 className="mt-1 font-dm-sans text-2xl font-bold leading-tight text-shop-ink sm:text-[32px]" style={{ letterSpacing: '-0.03em' }}>
+                <h1
+                  title={title}
+                  className="line-clamp-2 font-dm-sans text-lg font-bold leading-snug text-shop-ink sm:text-[22px]"
+                  style={{ letterSpacing: '-0.02em' }}
+                >
                   {title}
                 </h1>
                 {reviews.length > 0 && <RatingLine rating={rating} count={reviews.length} />}
@@ -775,26 +773,63 @@ export default function ProductPage() {
                 </div>
               )}
 
-              {/* Module — price */}
-              <div className="flex flex-wrap items-end justify-between gap-3 border-t border-shop-line px-5 py-4">
-                <div>
-                  <span className={MICRO_LABEL}>Price</span>
-                  <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <span className="font-dm-sans text-3xl font-bold tabular-nums text-shop-ink" style={{ letterSpacing: '-0.03em' }}>
-                      {formatINR(price)}
-                    </span>
-                    {discount > 0 && <span className="font-inter text-sm tabular-nums text-shop-ink/40 line-through">{formatINR(mrp!)}</span>}
-                  </div>
-                  <span className="mt-1 block text-xs text-shop-ink/45">Inclusive of all taxes</span>
-                </div>
-                {discount > 0 && (
+              {/* Module — versions: the same model with other RAM and storage */}
+              {versions.length > 1 && (
+                <div className="border-t border-shop-line px-5 py-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm tabular-nums text-shop-ink/55">You save {formatINR(mrp! - price)}</span>
-                    <span className="rounded-full bg-shop-accent px-2.5 py-1 text-xs font-bold tabular-nums leading-none text-white">
-                      −{discount}%
+                    <span className={MICRO_LABEL}>Version</span>
+                    <span className="text-sm font-semibold text-shop-ink">{versions.find((v) => v.id === product.id)?.label}</span>
+                  </div>
+                  <div role="radiogroup" aria-label="Version" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {versions.map((v) => {
+                      const on = v.id === product.id;
+                      return (
+                        <Link
+                          key={v.id}
+                          to={`/product/${v.id}${v.colourKey ? `?colour=${v.colourKey}` : ''}`}
+                          role="radio"
+                          aria-checked={on}
+                          replace
+                          className={`flex flex-col rounded-xl border-2 px-3 py-2.5 transition-colors ${
+                            on ? 'border-shop-ink bg-shop-deal' : 'border-shop-line bg-white hover:border-shop-deal-dark'
+                          }`}
+                        >
+                          <span className="text-sm font-semibold text-shop-ink">{v.label}</span>
+                          <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+                            {v.discount > 0 && (
+                              <span className={`rounded px-1 text-xs font-bold ${on ? 'bg-shop-ink text-shop-deal' : 'bg-shop-deal text-shop-ink'}`}>{v.discount}% off</span>
+                            )}
+                            {v.discount > 0 && <span className="text-xs tabular-nums text-shop-ink/50 line-through decoration-red-500">{formatINR(v.mrp!)}</span>}
+                          </span>
+                          <span className="font-dm-sans text-base font-bold tabular-nums text-shop-ink">{formatINR(v.price)}</span>
+                          {!v.inStock && <span className="text-xs font-medium text-red-600">Out of stock</span>}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Module — price: the MRP struck through and the discount up
+                  front, so the saving is the first thing seen; then the price. */}
+              <div className="border-t border-shop-line px-5 py-4">
+                {discount > 0 && (
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center rounded-lg bg-shop-deal px-2.5 py-1 text-sm font-bold tracking-wide tabular-nums text-shop-ink">
+                      {discount}% OFF
+                    </span>
+                    <span className="text-xl font-semibold tabular-nums text-shop-ink/70 line-through decoration-red-500 decoration-[2.5px]">
+                      <span className="sr-only">MRP </span>
+                      {formatINR(mrp!)}
                     </span>
                   </div>
                 )}
+                <span
+                  className={`block font-dm-sans text-[34px] font-bold leading-none tabular-nums text-shop-ink ${discount > 0 ? 'mt-2.5' : ''}`}
+                  style={{ letterSpacing: '-0.03em' }}
+                >
+                  {formatINR(price)}
+                </span>
               </div>
 
               {/* Module — actions (on phones, the bar at the foot of the screen) */}
@@ -825,86 +860,74 @@ export default function ProductPage() {
             <DeliveryCard />
             <ProtectionCard plans={plans} pricePaise={pricePaise} />
           </div>
+        </div>
 
-          {/* The story: highlights and every detail */}
-          <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+        {/* The story, full width: highlights open, then every detail. */}
+        <div className="mt-5 flex min-w-0 flex-col gap-5">
             {highlights.length > 0 && (
               <Card label="Highlights">
-                <ul className="grid grid-cols-1 gap-px bg-shop-line sm:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-px bg-shop-line sm:grid-cols-2 lg:grid-cols-3">
                   {highlights.map((h) => {
                     const Icon = iconForSpec(h);
+                    const split = /^([^:]{2,40}):\s+(.+)$/s.exec(h);
                     return (
-                      <li key={h} className="flex items-start gap-3 bg-white px-5 py-3.5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-shop-canvas">
-                          <Icon className="h-4 w-4 text-shop-ink" />
+                      <li key={h} className="flex items-start gap-3.5 bg-white px-5 py-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-shop-canvas">
+                          <Icon className="h-5 w-5 text-shop-ink" />
                         </span>
-                        <span className="min-w-0 pt-2 text-sm font-medium leading-snug text-shop-ink">{h}</span>
+                        {split ? (
+                          <span className="min-w-0 pt-0.5">
+                            <span className="block font-dm-sans text-base font-bold leading-snug text-shop-ink">{split[1]}</span>
+                            <span className="mt-1 block text-[15px] font-medium leading-relaxed text-shop-ink/85">{split[2]}</span>
+                          </span>
+                        ) : (
+                          <span className="min-w-0 pt-2 text-[15px] font-semibold leading-relaxed text-shop-ink">{h}</span>
+                        )}
                       </li>
                     );
                   })}
-                  {highlights.length % 2 === 1 && <li className="hidden bg-white sm:block" aria-hidden="true" />}
+                  {/* Blank cells, so the last row of the grid ends in white. */}
+                  {highlights.length % 2 === 1 && <li className="hidden bg-white sm:block lg:hidden" aria-hidden="true" />}
+                  {Array.from({ length: (3 - (highlights.length % 3)) % 3 }, (_, i) => (
+                    <li key={`fill-${i}`} className="hidden bg-white lg:block" aria-hidden="true" />
+                  ))}
                 </ul>
               </Card>
             )}
 
-            {tabs.length > 0 && (
+            {sections.length > 0 && (
               <Card label="All details">
-                <div role="tablist" aria-label="Product details" className="flex gap-2 overflow-x-auto border-b border-shop-line px-5 py-3 [scrollbar-width:none]">
-                  {tabs.map((t) => (
-                    <button
-                      key={t.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === t.key}
-                      onClick={() => setTab(t.key)}
-                      className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                        activeTab === t.key
-                          ? 'border-shop-ink bg-shop-ink text-white'
-                          : 'border-shop-line bg-white text-shop-ink hover:border-shop-ink/40'
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-                <div role="tabpanel">
-                  {activeTab === 'specs' && (
-                    <>
-                      {shownGroups.map((g, i) => (
+                {sections.map((sec, n) => (
+                  <section key={sec.key} aria-labelledby={`details-${sec.key}`} className={n > 0 ? 'border-t border-shop-line' : ''}>
+                    <h3 id={`details-${sec.key}`} className="bg-shop-canvas/60 px-5 py-3 font-dm-sans text-lg font-bold text-shop-ink">
+                      {sec.label}
+                    </h3>
+                    {sec.key === 'description' &&
+                      detail?.overview &&
+                      (overviewList ? (
+                        <ul className="divide-y divide-shop-line">
+                          {overviewList.map((item) => (
+                            <li key={item} className="flex items-start gap-3 px-5 py-3 text-[15px] font-medium leading-relaxed text-shop-ink">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shop-accent" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="px-5 py-4 text-[15px] font-medium leading-relaxed text-shop-ink">{detail.overview}</p>
+                      ))}
+                    {sec.key === 'specs' &&
+                      specGroups.map((g, i) => (
                         <div key={g.title} className={i > 0 ? 'border-t border-shop-line' : ''}>
-                          <h3 className="px-5 pb-1 pt-4 font-dm-sans text-base font-bold text-shop-ink">{g.title}</h3>
+                          <h4 className="px-5 pb-1 pt-4 text-sm font-bold uppercase tracking-wide text-shop-ink">{g.title}</h4>
                           <InfoRows rows={g.rows} />
                         </div>
                       ))}
-                      {shownGroups.length < specGroups.length || allSpecs ? (
-                        <button
-                          type="button"
-                          onClick={() => setAllSpecs((a) => !a)}
-                          className="flex w-full items-center justify-center gap-1.5 border-t border-shop-line py-3 text-sm font-semibold text-shop-ink transition-colors hover:bg-shop-canvas"
-                        >
-                          {allSpecs ? 'Show less' : `Show all ${specCount} specifications`}
-                          <ChevronDown className={`h-4 w-4 transition-transform ${allSpecs ? 'rotate-180' : ''}`} />
-                        </button>
-                      ) : null}
-                    </>
-                  )}
-                  {activeTab === 'description' && detail?.overview &&
-                    (overviewList ? (
-                      <ul className="divide-y divide-shop-line">
-                        {overviewList.map((item) => (
-                          <li key={item} className="flex items-start gap-3 px-5 py-3 text-sm leading-relaxed text-shop-ink/80">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shop-accent" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="px-5 py-4 text-sm leading-relaxed text-shop-ink/80">{detail.overview}</p>
-                    ))}
-                  {activeTab === 'box' && <p className="px-5 py-4 text-sm leading-relaxed text-shop-ink/80">{inTheBox}</p>}
-                  {activeTab === 'warranty' && <InfoRows rows={warrantyInfo} />}
-                  {activeTab === 'maker' && <InfoRows rows={makerInfo} />}
-                </div>
+                    {sec.key === 'box' && <p className="px-5 py-4 text-[15px] font-semibold leading-relaxed text-shop-ink">{inTheBox}</p>}
+                    {sec.key === 'warranty' && <InfoRows rows={warrantyInfo} />}
+                    {sec.key === 'maker' && <InfoRows rows={makerInfo} />}
+                  </section>
+                ))}
               </Card>
             )}
 
@@ -921,7 +944,6 @@ export default function ProductPage() {
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
               </a>
             )}
-          </div>
         </div>
 
         <div id="reviews" className="scroll-mt-6">

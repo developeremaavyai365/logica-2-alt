@@ -27,13 +27,17 @@ interface Summary {
   needsConfirmation: string | null;
   newBrands: string[];
   issues: Issue[];
-  created: { rowNumber: number; name: string; category: string; status: Status; priceInPaise: number }[];
+  created: { rowNumber: number; name: string; category: string; status: Status; priceInPaise: number; colours?: string[] }[];
+  /** Set when the sheet is the store's own (one row per colour, item numbers in Product ID). */
+  storeSheet?: { products: number; itemNumbers: number; photosToFetch: number; live: number };
   updated: { rowNumber: number; slug: string; name: string; changes: { field: string; from: Value; to: Value }[] }[];
   priceAlerts: { rowNumber: number; slug: string; name: string; fromPaise: number; toPaise: number; percent: number }[];
 }
 
 interface Applied extends Summary {
   appliedAt: string;
+  /** Photos fetched from Google Drive and stored, for the store's sheet. */
+  photos?: { stored: number; failed: number };
 }
 
 const CARD = 'rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_10px_30px_-12px_rgba(6,26,64,0.12)]';
@@ -44,7 +48,7 @@ const PRIMARY =
 const TH = 'px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-[#6B7280]';
 const TD = 'px-4 py-3 align-top text-sm text-[#061A40]';
 
-const STATUS_LABEL: Record<Status, string> = { ACTIVE: 'Active', DRAFT: 'Draft', INACTIVE: 'Inactive' };
+const STATUS_LABEL: Record<Status, string> = { ACTIVE: 'Live', DRAFT: 'Not live yet', INACTIVE: 'Hidden' };
 const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 
 function Section({ step, title, aside, children }: { step: string; title: string; aside?: ReactNode; children: ReactNode }) {
@@ -261,11 +265,26 @@ function BulkUploadPage() {
           <p className="font-semibold">“{applied.fileName}” was applied.</p>
           <p>
             {applied.totals.toCreate} added, {applied.totals.toUpdate} updated, {applied.totals.unchanged} unchanged
-            {applied.totals.rejected > 0 && `, ${applied.totals.rejected} rows left out`}. The shop shows the changes within a minute.{' '}
+            {applied.totals.rejected > 0 && `, ${applied.totals.rejected} rows left out`}
+            {applied.photos && `; ${applied.photos.stored} photo${applied.photos.stored === 1 ? '' : 's'} stored${applied.photos.failed ? `, ${applied.photos.failed} could not be used (listed below)` : ''}`}
+            . The shop shows the changes within a minute.{' '}
             <Link to="/admin/products" className="font-semibold underline underline-offset-2">
               See the products
             </Link>
           </p>
+          {/* The photos Google Drive would not give, so they can be fixed. */}
+          {applied.issues.some((i) => /^A photo |none of its photos/.test(i.message)) && (
+            <ul className="mt-3 max-h-64 space-y-1 overflow-auto rounded-xl bg-white/70 p-3 text-xs text-[#061A40]">
+              {applied.issues
+                .filter((i) => /^A photo |none of its photos/.test(i.message))
+                .map((i, n) => (
+                  <li key={n}>
+                    {i.rowNumber > 0 && <span className="font-semibold">Row {i.rowNumber}</span>}
+                    {i.product && <span className="text-[#6B7280]"> · {i.product}</span>}: {i.message}
+                  </li>
+                ))}
+            </ul>
+          )}
         </Notice>
       )}
 
@@ -371,6 +390,20 @@ function BulkUploadPage() {
               )}
             </div>
           </Section>
+
+          {preview.storeSheet && (
+            <Notice tone="good">
+              <p className="font-semibold">Read as the store's product sheet</p>
+              <p>
+                {preview.totals.rows.toLocaleString('en-IN')} rows become {preview.storeSheet.products.toLocaleString('en-IN')} products: rows of the same
+                model, RAM and storage are one product with their colours. {preview.storeSheet.itemNumbers.toLocaleString('en-IN')} item numbers are linked
+                to their product and colour with their MRP, selling price (MOP) and stock. {preview.storeSheet.live.toLocaleString('en-IN')} go live; the rest
+                are saved as Not live yet, with what each still needs listed below.
+                {preview.storeSheet.photosToFetch > 0 &&
+                  ` ${preview.storeSheet.photosToFetch.toLocaleString('en-IN')} photos are fetched from Google Drive when you apply, which can take a few minutes.`}
+              </p>
+            </Notice>
+          )}
 
           {preview.newBrands.length > 0 && (
             <Notice tone="warn">
@@ -514,6 +547,7 @@ function BulkUploadPage() {
                       <th className={TH}>Row</th>
                       <th className={TH}>Title</th>
                       <th className={TH}>Category</th>
+                      {preview.storeSheet && <th className={TH}>Colours</th>}
                       <th className={TH}>Status</th>
                       <th className={TH}>Price</th>
                     </tr>
@@ -524,6 +558,7 @@ function BulkUploadPage() {
                         <td className={`${TD} tabular-nums text-[#6B7280]`}>{c.rowNumber}</td>
                         <td className={TD}>{c.name}</td>
                         <td className={TD}>{c.category}</td>
+                        {preview.storeSheet && <td className={TD}>{c.colours?.length ? c.colours.join(', ') : '—'}</td>}
                         <td className={TD}>{STATUS_LABEL[c.status]}</td>
                         <td className={`${TD} tabular-nums`}>{c.priceInPaise ? rupees(c.priceInPaise) : '—'}</td>
                       </tr>
@@ -543,6 +578,7 @@ function BulkUploadPage() {
               </p>
               <button type="button" onClick={apply} disabled={changes === 0 || blocked || busy !== null} className={`${PRIMARY} h-11`}>
                 {busy === 'applying' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+                {busy === 'applying' && preview.storeSheet?.photosToFetch ? 'Fetching photos and saving… ' : ''}
                 Apply {changes > 0 ? changes.toLocaleString('en-IN') : ''} change{changes === 1 ? '' : 's'}
               </button>
             </div>

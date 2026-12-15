@@ -23,6 +23,9 @@ export default {
           ink: '#0E0E0E',
           line: '#E3E1DA',
           accent: '#3D4FE0',
+          // Deals and the main buying button: bright, with dark text on it.
+          deal: '#FFD43B',
+          'deal-dark': '#FAB005',
         },
       },
     },

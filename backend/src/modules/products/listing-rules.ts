@@ -93,6 +93,21 @@ export const SPEC_TEMPLATES: Record<string, SpecField[]> = {
     f('Colour', 'e.g. Natural Silver'),
   ],
   'mobile-phones': PHONE_FIELDS,
+  // A tablet is asked for what a phone is, bar the camera and SIM.
+  tablets: [
+    f('RAM', 'e.g. 8 GB', true, { variant: true }),
+    f('Internal Storage', 'e.g. 128 GB', true, { variant: true }),
+    f('Operating System', 'e.g. Android', true, { options: ['Android', 'iPadOS'] }),
+    f('Operating System Version Name', 'e.g. Android 15'),
+    f('Processor', 'e.g. Snapdragon 695', true),
+    f('Display Size', 'e.g. 27.82 cm (11 inch)', true),
+    f('Resolution', 'e.g. 1920 x 1200 pixels'),
+    f('Battery Capacity', 'e.g. 7040 mAh', true),
+    f('Network Type', 'e.g. Wi-Fi + 5G', false, { options: ['Wi-Fi only', 'Wi-Fi + 5G', 'Wi-Fi + 4G'] }),
+    f('Primary Camera', 'e.g. 8 MP'),
+    f('Secondary Camera', 'e.g. 5 MP'),
+    f('Item Weight', 'e.g. 480 g'),
+  ],
   printers: [
     f('Printer Type', 'e.g. Ink tank / Laser / Inkjet', true),
     f('Functions', 'e.g. Print, Scan, Copy', true),
@@ -184,7 +199,7 @@ export interface ListingForChecks {
 
 /** Categories whose products always come in a colour, so a new listing
  *  names at least one. */
-export const COLOUR_CATEGORIES = ['mobile-phones', 'laptops'];
+export const COLOUR_CATEGORIES = ['mobile-phones', 'laptops', 'tablets'];
 
 /** Key highlights a new listing needs. */
 export const MIN_HIGHLIGHTS = 4;

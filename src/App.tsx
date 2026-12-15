@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { LayoutGroup } from 'framer-motion';
 import { useLiveCatalogueVersion } from './live-catalogue';
 import Home from './pages/Home';
@@ -45,15 +45,11 @@ import OrderDetails from './pages/OrderDetails';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
-import FeedbackWidget from './components/FeedbackWidget';
-import ChatWidget from './components/ChatWidget';
 import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   // Re-render everything when fresh SAP prices and stock arrive.
   useLiveCatalogueVersion();
-  // The admin panel is its own space: no shop feedback or chat widgets.
-  const inAdmin = useLocation().pathname.startsWith('/admin');
   return (
     <LayoutGroup>
       <ScrollToTop />
@@ -198,8 +194,6 @@ function App() {
         )}
         <Route path="*" element={<NotFound />} />
       </Routes>
-      {!inAdmin && <FeedbackWidget />}
-      {!inAdmin && <ChatWidget />}
     </LayoutGroup>
   );
 }

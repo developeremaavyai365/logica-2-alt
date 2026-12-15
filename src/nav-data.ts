@@ -51,7 +51,7 @@ const SUB_MAP: Record<string, SubCategoryDef[]> = {
   'mobile-phones': [
     { label: 'iPhones', keyword: 'iphone', test: has(/iphone/i) },
     { label: 'iPads', keyword: 'ipad', test: has(/\bipad\b/i) },
-    { label: 'Tablets', keyword: 'tablet', test: isTablet },
+    // Tablets have their own category (/shop/tablets) now.
     // Everything in the category that is a phone rather than a tablet.
     { label: 'Smartphones', keyword: 'smartphone', test: (name) => !isTablet(name) && !isFeaturePhone(name) },
     { label: 'Feature Phones', keyword: 'feature', test: isFeaturePhone },

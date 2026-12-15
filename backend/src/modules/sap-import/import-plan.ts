@@ -1,4 +1,46 @@
-import { ImportMode, ParsedItem, StoredItem } from './sap-import.types';
+import { ImportMode, ParsedItem, RowIssue, SheetItem, StoredItem } from './sap-import.types';
+
+/** Whether a sheet's model column is the name for the website ("Model Name
+ *  for Website", "Website Title"), rather than SAP's own model text ("Model":
+ *  "IPHONE 15 HIN MTP03HN/A" in the store's stock sheet). */
+export const isWebsiteNameHeading = (heading: string | undefined) => /website|web\s*name|display|title/i.test(heading ?? '');
+
+/** A sheet without a website name column keeps the names already on file:
+ *  its model text only names item numbers new to the site. */
+export function keepStoredNames(items: ParsedItem[], existing: StoredItem[]): ParsedItem[] {
+  const stored = new Map(existing.map((item) => [item.sapCode.toLowerCase(), item]));
+  return items.map((item) => {
+    const current = stored.get(item.sapCode.toLowerCase());
+    return current ? { ...item, modelName: current.modelName } : item;
+  });
+}
+
+/** Gives every row an MRP. A row without one keeps the code's MRP on file
+ *  (the product sheet sets it); a new code takes its MOP until the product
+ *  sheet gives the real MRP. An MOP above the MRP on file raises the MRP to
+ *  the MOP, as nothing is sold above its MRP. Each choice is reported. */
+export function fillMissingMrp(items: SheetItem[], existing: StoredItem[]): { items: ParsedItem[]; notes: RowIssue[] } {
+  const stored = new Map(existing.map((item) => [item.sapCode.toLowerCase(), item]));
+  const notes: RowIssue[] = [];
+  const note = (item: SheetItem, message: string) =>
+    notes.push({ rowNumber: item.rowNumber, sapCode: item.sapCode, severity: 'warning', field: 'mrp', message });
+  const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN')}`;
+
+  const filled = items.map((item): ParsedItem => {
+    if (item.mrpInPaise !== null) return { ...item, mrpInPaise: item.mrpInPaise };
+    const current = stored.get(item.sapCode.toLowerCase());
+    if (!current) {
+      note(item, `No MRP: set to the MOP (${rupees(item.mopInPaise)}) until the product sheet gives one.`);
+      return { ...item, mrpInPaise: item.mopInPaise };
+    }
+    if (item.mopInPaise > current.mrpInPaise) {
+      note(item, `The MOP ${rupees(item.mopInPaise)} is above the MRP on file (${rupees(current.mrpInPaise)}): the MRP is raised to the MOP.`);
+      return { ...item, mrpInPaise: item.mopInPaise };
+    }
+    return { ...item, mrpInPaise: current.mrpInPaise };
+  });
+  return { items: filled, notes };
+}
 
 /* Working out what an import would change, without changing anything.
 

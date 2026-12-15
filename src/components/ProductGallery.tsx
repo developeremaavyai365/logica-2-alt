@@ -3,22 +3,6 @@ import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-/** How many tiles the grid shows. With more photos than this, the last tile
- *  is a "+N" button that opens the viewer on it. */
-const GRID_TILES = 5;
-
-function useWide() {
-  const query = '(min-width: 640px)';
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setWide(list.matches);
-    list.addEventListener('change', update);
-    return () => list.removeEventListener('change', update);
-  }, []);
-  return wide;
-}
-
 /** Full-screen photo viewer: arrows, thumbnails, and the keyboard
  *  (left / right / Escape). */
 function Viewer({ images, alt, start, onClose }: { images: string[]; alt: string; start: number; onClose: () => void }) {
@@ -107,9 +91,10 @@ function Viewer({ images, alt, start, onClose }: { images: string[]; alt: string
   );
 }
 
-/** The product photos laid out as a two-column grid of large tiles (a
- *  swipeable strip on phones). Any photo opens the full-screen viewer.
- *  `corner` (wishlist, share) sits on the first photo. */
+/** The product photos as other shops show them: one large photo with
+ *  arrows to step through the angles, and the angles as thumbnails below.
+ *  A swipe changes the photo on a phone; a click opens it full screen.
+ *  `corner` (wishlist, share) sits on the large photo. */
 export default function ProductGallery({
   images,
   alt,
@@ -121,81 +106,81 @@ export default function ProductGallery({
   productId: string;
   corner?: ReactNode;
 }) {
-  const wide = useWide();
+  const [at, setAt] = useState(0);
   const [viewing, setViewing] = useState<number | null>(null);
-  const [slide, setSlide] = useState(0);
-  const strip = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setViewing(null), []);
+  const swipe = useRef<number | null>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
+  const count = images.length;
+  const go = (i: number) => setAt((i + count) % count);
 
-  const overflow = images.length > GRID_TILES;
-  const tiles = overflow ? images.slice(0, GRID_TILES) : images;
-  const hidden = images.length - (GRID_TILES - 1);
+  // Keep the chosen thumbnail in view in a long strip.
+  useEffect(() => {
+    const el = thumbs.current?.children[at] as HTMLElement | undefined;
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }, [at]);
 
-  const photo = (src: string, i: number) => (
-    <motion.img
-      layoutId={i === 0 ? `product-photo-${productId}` : undefined}
-      src={src}
-      alt={i === 0 ? alt : `${alt}, photo ${i + 1}`}
-      loading={i < 2 ? 'eager' : 'lazy'}
-      className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
-    />
-  );
+  const arrow = 'absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-shop-line bg-white/90 text-shop-ink shadow-sm backdrop-blur-sm transition-colors hover:border-shop-ink disabled:opacity-0';
 
   return (
     <>
-      {wide ? (
-        <div className={`grid gap-3 ${tiles.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-          {tiles.map((src, i) => {
-            const more = overflow && i === GRID_TILES - 1;
-            return (
-              <div key={src} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setViewing(i)}
-                  aria-label={more ? `See all ${images.length} photos` : `Open photo ${i + 1}`}
-                  className={`group relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-shop-canvas ${
-                    tiles.length === 1 ? 'aspect-[4/3] p-4' : 'aspect-square p-2'
-                  }`}
-                >
-                  {photo(src, i)}
-                  {more && (
-                    <span className="absolute inset-0 flex items-center justify-center bg-shop-ink/55 font-dm-sans text-3xl font-bold text-white backdrop-blur-[2px]">
-                      +{hidden}
-                    </span>
-                  )}
-                </button>
-                {i === 0 && corner && <div className="absolute right-3 top-3 flex flex-col gap-2">{corner}</div>}
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="relative">
-          <div
-            ref={strip}
-            onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-            className="flex snap-x snap-mandatory overflow-x-auto rounded-2xl bg-shop-canvas [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setViewing(i)}
-                aria-label={`Open photo ${i + 1}`}
-                className="group flex aspect-square w-full shrink-0 snap-center items-center justify-center p-2"
-              >
-                {photo(src, i)}
-              </button>
-            ))}
-          </div>
-          {corner && <div className="absolute right-3 top-3 flex flex-col gap-2">{corner}</div>}
-          {images.length > 1 && (
-            <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
-              {images.map((src, i) => (
-                <span key={src} className={`h-1.5 rounded-full transition-all ${slide === i ? 'w-5 bg-shop-ink' : 'w-1.5 bg-shop-ink/20'}`} />
-              ))}
-            </div>
-          )}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setViewing(at)}
+          onTouchStart={(e) => (swipe.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (swipe.current === null) return;
+            const moved = e.changedTouches[0].clientX - swipe.current;
+            swipe.current = null;
+            if (Math.abs(moved) > 40 && count > 1) go(at + (moved < 0 ? 1 : -1));
+          }}
+          aria-label={`Open photo ${at + 1} of ${count} full screen`}
+          className="group flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-shop-canvas p-4 sm:p-6"
+        >
+          <motion.img
+            key={images[at]}
+            layoutId={at === 0 ? `product-photo-${productId}` : undefined}
+            src={images[at]}
+            alt={at === 0 ? alt : `${alt}, photo ${at + 1}`}
+            initial={{ opacity: 0.4 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </button>
+        {count > 1 && (
+          <>
+            <button type="button" onClick={() => go(at - 1)} aria-label="Previous photo" className={`${arrow} left-3`}>
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={() => go(at + 1)} aria-label="Next photo" className={`${arrow} right-3`}>
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-2.5 py-1 text-xs tabular-nums text-shop-ink/70 shadow-sm">
+              {at + 1} / {count}
+            </span>
+          </>
+        )}
+        {corner && <div className="absolute right-3 top-3 z-10 flex flex-col gap-2">{corner}</div>}
+      </div>
+
+      {count > 1 && (
+        <div ref={thumbs} className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setAt(i)}
+              aria-label={`Show photo ${i + 1}`}
+              aria-current={at === i}
+              className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-shop-canvas transition-colors sm:h-20 sm:w-20 ${
+                at === i ? 'border-shop-ink' : 'border-transparent hover:border-shop-line'
+              }`}
+            >
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-contain p-1.5 mix-blend-multiply" />
+            </button>
+          ))}
         </div>
       )}
 

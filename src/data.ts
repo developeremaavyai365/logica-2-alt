@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Briefcase,
   Radio,
+  Tablet,
   type LucideIcon,
 } from 'lucide-react';
 import { products as rawProducts, type Product } from './products-data';
@@ -24,6 +25,7 @@ export type Category = {
 export const categories: Category[] = [
   { slug: 'laptops', icon: Laptop, name: 'Laptops', tagline: 'Ultrabooks, gaming rigs & pro machines', description: 'Business-grade portables and gaming powerhouses from every major brand — configured, imaged and warranty-backed.' },
   { slug: 'mobile-phones', icon: Smartphone, name: 'Mobile Phones', tagline: 'Flagships, mid-range & budget picks', description: 'The latest 5G smartphones from brands you trust, with genuine warranty and enterprise supply options.' },
+  { slug: 'tablets', icon: Tablet, name: 'Tablets', tagline: 'Big screens that go anywhere', description: 'Android tablets and iPads for study, work and entertainment, with genuine brand warranty.' },
   { slug: 'accessories', icon: Headphones, name: 'Accessories', tagline: 'Everything around your setup', description: 'Keyboards, mice, wearables and webcams — complete your workspace with the right add-ons.' },
   { slug: 'desktops', icon: MonitorSmartphone, name: 'Desktops', tagline: 'All-in-one desktops for office performance', description: 'Space-saving all-in-ones and desktop towers built for offices, labs and government deployments.' },
   { slug: 'monitors', icon: MonitorIcon, name: 'Monitors', tagline: 'Crisp screens, better productivity', description: 'From everyday FHD panels to high-refresh and curved displays for creative and trading desks.' },

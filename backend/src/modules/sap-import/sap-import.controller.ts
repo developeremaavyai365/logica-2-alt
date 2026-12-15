@@ -15,7 +15,7 @@ import { Throttle } from '@nestjs/throttler';
 import { AuthenticatedUser, CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { RolesGuard } from '../../common/guards/roles.guard';
-import { ImportOptionsDto, LinkItemDto, ListItemsDto } from './dto/import-options.dto';
+import { ImportOptionsDto, LinkItemDto, ListItemsDto, SetCodeDto } from './dto/import-options.dto';
 import { SapImportService } from './sap-import.service';
 
 /** Comfortably above a sheet of tens of thousands of products, well below
@@ -77,6 +77,12 @@ export class SapImportController {
   @Get('items')
   items(@Query() query: ListItemsDto) {
     return this.imports.items(query.search, query.page ?? 1, query.pageSize ?? 50, query.linked);
+  }
+
+  /** Sets the item code of a product, or one colour of it; empty clears it. */
+  @Post('set-code')
+  setCode(@Body() body: SetCodeDto, @CurrentUser() user: AuthenticatedUser) {
+    return this.imports.setCode(body.productId, body.colour ?? null, body.sapCode, user.id);
   }
 
   /** Links a SAP code to a website product (and colour), or unlinks it. */

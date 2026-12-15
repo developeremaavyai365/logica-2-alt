@@ -88,7 +88,7 @@ export function HelpTip({ text }: { text: string }) {
 /** Plain explanations of the fields that use trade words, shown by HelpTip. */
 export const HELP = {
   itemCode:
-    'The code this product has in SAP (your billing / stock system), e.g. 500103. Once it is linked, the price and stock on the website come from the SAP sheet, and customers can order.',
+    'The code this product has in SAP (your billing / stock system), e.g. I1021567. The SAP sheet then sets its price and stock, and customers can order it.',
   modelName: 'The name the maker uses, without the brand: e.g. "Galaxy S24 5G" for Samsung.',
   modelNumber: 'The maker\'s code printed on the box or the product, e.g. SM-S921BZKCINS.',
   variant: 'What makes this version different from others of the same model, e.g. 8 GB RAM and 256 GB storage.',

@@ -123,6 +123,7 @@ describe('titles and details for the product page', () => {
 
   it('sends the box, warranty, origin and maker details filled in, and nothing empty', () => {
     expect(toPublicCatalogue([phone]).details['galaxy-s24'].info).toEqual({
+      modelName: 'Galaxy S24 5G',
       inTheBox: 'Handset, cable',
       warranty: { summary: '1 year manufacturer warranty', period: '1 Year' },
       countryOfOrigin: 'India',

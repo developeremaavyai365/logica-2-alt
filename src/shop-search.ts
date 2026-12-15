@@ -64,6 +64,7 @@ function sameName(a: string, b: string) {
 const EXTRA_ALIASES: Record<string, string[]> = {
   laptops: ['laptop', 'notebook'],
   'mobile-phones': ['mobile', 'phone', 'mobile phone', 'cell phone'],
+  tablets: ['tablet', 'tab', 'android tablet'],
   accessories: ['accessory'],
   desktops: ['desktop', 'pc', 'computer'],
   monitors: ['monitor', 'display', 'screen'],
@@ -79,7 +80,6 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   'laptops:2-in-1': ['2 in 1', 'convertible', 'x360'],
   'mobile-phones:iphone': ['iphone', 'apple iphone', 'apple phone'],
   'mobile-phones:ipad': ['ipad', 'apple ipad'],
-  'mobile-phones:tablet': ['tablet', 'tab'],
   'mobile-phones:smartphone': ['smartphone', 'android', 'android phone'],
   'mobile-phones:feature': ['feature phone', 'keypad phone'],
   'accessories:adapter': ['adapter', 'adaptor', 'charger'],

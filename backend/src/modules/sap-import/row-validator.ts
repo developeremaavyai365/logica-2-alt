@@ -1,4 +1,4 @@
-import { FIELD_LABELS, ParsedItem, RowIssue, SapField, SheetRow } from './sap-import.types';
+import { FIELD_LABELS, RowIssue, SapField, SheetItem, SheetRow } from './sap-import.types';
 
 /* Checking each row of the sheet before anything is stored.
 
@@ -46,12 +46,12 @@ function toEan(value: unknown): string | null {
 }
 
 export interface ValidationResult {
-  items: ParsedItem[];
+  items: SheetItem[];
   issues: RowIssue[];
 }
 
 export function validateRows(rows: SheetRow[], columns: Partial<Record<SapField, number>>): ValidationResult {
-  const items: ParsedItem[] = [];
+  const items: SheetItem[] = [];
   const issues: RowIssue[] = [];
   const seen = new Map<string, number>();
 
@@ -99,6 +99,8 @@ export function validateRows(rows: SheetRow[], columns: Partial<Record<SapField,
 
     const price = (field: 'mrp' | 'mop'): number | null => {
       const raw = cell(row, field);
+      // No MRP is fine: the one on file is kept (see fillMissingMrp).
+      if (field === 'mrp' && text(raw) === '') return null;
       const rupees = toNumber(raw);
       if (rupees === null) {
         error(field, text(raw) === '' ? `No ${FIELD_LABELS[field]}.` : `${FIELD_LABELS[field]} "${text(raw)}" is not a number.`);
@@ -139,7 +141,7 @@ export function validateRows(rows: SheetRow[], columns: Partial<Record<SapField,
       sapName,
       modelName,
       stock,
-      mrpInPaise: mrpInPaise as number,
+      mrpInPaise,
       mopInPaise: mopInPaise as number,
       brand: text(cell(row, 'brand')).slice(0, 80) || null,
       partNumber: text(cell(row, 'partNumber')).slice(0, 80) || null,
