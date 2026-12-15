@@ -6,6 +6,276 @@
       "permanent": true
     },
     {
+      "source": "/product/apple-ipad-10th-generation-wi-fi-mpq13hn-a-2022-model-10-9-inch-64gb-blue",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-13-128gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-14-plus",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-14-pro",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-14-pro-max",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-15-128-gb-black-blue",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-15-plus-128-gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-iphone-15-pro",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/honor-90-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/honor-x9b-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/iphone-14",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/iphone-16-128gb-256-gb-512-gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-10r-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-11r-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-nord-2t-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-nord-ce-2-lite-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-nord-ce-3-lite-5g-8gb-ram-256gb-storage",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-nord-ce4",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oppo-a78-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/oppo-reno11-pro-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/realme-11-pro-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/realme-11-pro-5g-2",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/realme-12-pro-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/realme-c67-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/redmi-12-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/redmi-13c-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/redmi-13c-copy",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/redmi-note-11",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/redmi-note-12-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a03-1-6-ghz-infinity-v-display-3gb-4gb-ram-32gb-64gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a05",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a16-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a23-2-4-ghz-infinity-v-display-6gb-8gb-ram-128gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a55-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-f54-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-m14-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-m34-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s21-fe-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s22-5g-green",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s22-plus-5g-8gb-ram-256gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s22-ultra-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s22-ultra-5g-12gb-ram-256gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s24-ultra-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s24-ultra-5g-2",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-tab-a9-8-7-inch",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-tab-s9-11-inch",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-z-flip5-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-t2x-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-v27-pro-5g-smart-phone",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-v29e-5g-8-gb-256gb",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-x200-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-y100a-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/vivo-y28-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
+      "source": "/product/xiaomi-12-pro-5g",
+      "destination": "/shop/mobile-phones",
+      "permanent": false
+    },
+    {
       "source": "/overview",
       "destination": "/about",
       "permanent": true
