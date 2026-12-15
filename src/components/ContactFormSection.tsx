@@ -1,18 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Share2,
-  Twitter,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react';
 import { offices, socials } from '../data';
+import { SOCIAL_ICONS } from './SocialIcons';
 import { useInView } from '../use-in-view';
 import { WEB3FORMS_ACCESS_KEY } from '../lib/web3forms';
 import TextField from './form/fields/TextField';
@@ -28,15 +17,9 @@ const HEAD_OFFICE = offices.find((o) => o.label === 'Head Office') ?? offices[0]
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
-// White circle, brand colour rises from the bottom on hover, icon flips on
-// the Y axis; the row reveals one icon at a time when scrolled into view.
-const SOCIAL_ICONS: Record<string, { icon: LucideIcon; fill: string }> = {
-  Facebook: { icon: Facebook, fill: '#3b5999' },
-  Twitter: { icon: Twitter, fill: '#1da1f2' },
-  Instagram: { icon: Instagram, fill: '#d6249f' },
-  LinkedIn: { icon: Linkedin, fill: '#0077b5' },
-  Pinterest: { icon: Share2, fill: '#e60023' },
-};
+// "Follow us": white circles, the brand colour rises from the bottom on
+// hover and the icon flips on the Y axis; the row reveals one icon at a
+// time when scrolled into view.
 
 /** The three direct ways to reach the company, each a card that acts. */
 const CHANNELS: { icon: LucideIcon; label: string; value: string; href: string; external?: boolean }[] = [

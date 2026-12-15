@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { categories, socials } from '../data';
+import { SOCIAL_ICONS } from './SocialIcons';
 
 export default function Footer() {
   return (
@@ -45,18 +46,34 @@ export default function Footer() {
           <p>+91 7003999192</p>
           <p className="mt-1">Mon to Sat: 10:00 AM – 7:00 PM</p>
           <h4 className="font-dm-sans text-white font-medium mt-5 mb-2" style={{ letterSpacing: '-0.02em' }}>Follow Us</h4>
+          {/* One round icon per network; the brand colour fills it on hover. */}
           <div className="flex flex-wrap gap-2">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs px-2.5 py-1 rounded-full border border-white/15 hover:text-white hover:border-white/40 transition-colors"
-              >
-                {s.label}
-              </a>
-            ))}
+            {socials.map((s) => {
+              const cfg = SOCIAL_ICONS[s.label];
+              if (!cfg) return null;
+              const Icon = cfg.icon;
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="group relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:border-transparent hover:text-white"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 scale-0 rounded-full transition-transform duration-300 group-hover:scale-100"
+                    style={{ background: s.label === 'X' ? '#ffffff' : cfg.fill }}
+                  />
+                  <Icon
+                    className={`relative z-10 h-4 w-4 ${s.label === 'X' ? 'group-hover:text-black' : ''}`}
+                    strokeWidth={1.75}
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
