@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/product/samsung-galaxy-s25-ultra-5g",
+      "destination": "/product/samsung-galaxy-s25-ultra-5g-titanium-silverblue-12-gb-ram-256-gb-storage",
+      "permanent": true
+    },
+    {
       "source": "/overview",
       "destination": "/about",
       "permanent": true
