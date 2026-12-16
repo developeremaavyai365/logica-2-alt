@@ -276,6 +276,801 @@
       "permanent": false
     },
     {
+      "source": "/product/acer-18-5-inch-hd-backlit-led-lcd-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/acer-predator-helios-neo-16-13th-gen-intel-core-i5-windows-11-home-16-gb-512-gb-ssd-nvidia-geforce-rtx-4050-phn16-71-wuxga-display-ips-slimbezel-165hz-dds-2-6-kg-obsidian-black",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/acer-predator-helios-neo-16-gaming-laptop-phn16-71",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/aoc-19-5-inch-led-widescreen-e2070swn-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-earpods-with-lightning-connector-white-mmtn2zm-a",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-macbook-air-core-i5-8th-gen-space-grey-mvfj2hn-a",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-macbook-air-m1-space-grey-mgn63hn-a",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-macbook-air-m2-chip-midnight-laptop-mly33hn-a-2022-8gb-ram-256-gb-ssd-13-6-inch-34-46-cm-display-8-core-cpu-8-core-gpu-macos",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-macbook-pro-13-m2-chip",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-watch-se-2nd-gen-gps-40-mm-smart-watch-2",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-watch-series-8-gps-cellular-45mm-midnight-aluminium-case-with-midnight-sport-band-regular",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/apple-watch-series-9-gps-cellular-45mm-smartwatch-aluminum-case-with-s-m-fitness-tracker-blood-oxygen-ecg-apps-always-on-retina-display-water-resistant",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-core-i3-11th-gen-8-gb-256-gb-ssd-k513ea-l303ws-silver",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-gt-x515ma-br022ws-thin-and-light-laptop-8gb-512gb-ssd-integrated-graphics-windows-11-office-2021-1-8-kg",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-rog-backpack",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-rog-bp1501-39-62-cm-15-6-inch-gaming-laptop-backpack-black",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-rog-ryzen7-8gb-512gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-rog-strix-g15-amd-ryzen-7-6800h-include-rog-impact-mouse-mat-15-639-62-cm-fhd-144hz-4gb-rtx-3050-gpu-gaming-laptop-16gb-1tb-ssd-win11-office-21-2-1-kgg513rc-hn085ws",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-rog-strix-g16-2023-g614ju-n3221ws-gaming-laptop-13th-gen-core-i5-16gb-1tb-ssd-win11-6gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-core-i5-11th-gen-8gb-1tb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-fa706icb-hx061w-gaming-ryzen-7-octa-core-8gb-512gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-gaming-a15-fa506ihrz-hn112w-laptop-amd-ryzen-5-4600h-8gb-1tb-ssd-win11-home-4gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-gaming-f15-ai-powered-gaming-laptop-intel-core-i5-11400h-11th-gen-15-6-inch-39-62-cm-fhd-144hz-8gb-512gb-ssd-4gb-nvidia-rtx-2050-win-11-rgb-backlit-black-2-30-kgfx506hf-hn024w",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-gaming-fx706hf-hx018w-f17-ai-powered-gaming-core-i5-11th-gen-11400h-8-gb-512-gb-ssd-windows-11-home-4-gb-graphics-nvidia-geforce-rtx-2050-144-hz-70-w-gaming-laptop-17-3-inch-graphit",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-tuf-ryzen9-10th-gen-16gb-ram-512gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-15-x1500ea-ej3379ws",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-15-x515ep-ej512ts-i5-1135g7-mx330-8g-1t256g-pcie-ssd-transparent-silver-15-6fhd-1y-international-warranty-mcafee-office-hs-finger-print",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-16-2023-intel-core-i5-13500h-13th-gen-16-inch-fhd-display-x1605va",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-16x-k3605vu-mb541ws-laptop-13th-gen-core-i5-16gb-512gb-ssd-win11-home-6gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-amd-r5-5600h-amd-ryzen-5-hexa-core-16-gb-512-gb-ssd-windows-11-home-m1603qa-mb512ws-laptop-silver-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-go-14-2023e1404fa-nk321ws-amd-ryzen-3-7320u-14-inch-35-56-cm-fhd-thin-light-laptop-8gb-512gb-ssd-windows-11-office-2021-alexa-built-in-cool-silver-1-38-kg",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-k15-k513ea-l312ws",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-pro-15-m6500qc-hn742ws-laptop-ryzen-7-5800h-16gb-512gb-ssd-win11-4gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-x1500ea-ej3381ws-15-core-i3-11th-gen-i3-1115g4-8-gb-512-gb-ssd-windows-11-home-laptop",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-vivobook-x415ea-eb342ws-core-i3-11th-gen-8gb-ram-256gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/asus-x1502za-intel-core-i5-12th-gen-1235u-8-gb-512-gb-ssd-windows-11-home-x1502za-ej532ws-laptop-15-6-inch-quiet-blue-1-70-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/brother-dcp-t520w-all-in-one-ink-tank-refill-system-solid-ink-printers-with-built-in-wireless-technologyblack",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/canon-e560-multifunction-wireless-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/canon-mf3010-digital-multifunction-laser-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/canon-pixma-mg2577s-all-in-one-inkjet-colour-printer-blue-white",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-d560874win9b-core-i5-12th-gen-1235u-8-gb-1-tb-hdd-256-gb-ssd-windows-11-home-new-inspiron-15-laptop-thin-and-light-laptop-15-6-inch-carbon-black-1-65-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-d560896win9b-core-i3-12th-gen-1215u-8-gb-512-gb-ssd-windows-11-home-new-inspiron-15-laptop-thin-and-light-laptop-38-cm-carbon-black-1-65-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-g15-5520-d560822win9b-laptop-core-i5-12th-gen-16-gb-512-gb-ssd-windows-11-4-gb",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-3511-d560783win9bd-laptop-11th-gen-core-i3-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-3520-d560871win9b-black",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-3520-in3520ktmfjs1orgr1-laptop-11th-gen-core-i3-8gb-512gb-ssd-win11",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-3520-in3520p9k46001orb1-15-6-inch-fhd-120hz-display-core-i3-12th-gen-512gb-ssd-8gb-ddr4-ram",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-3520-laptop-intel-i5-1235u-8gb-512gb-ssd-15-6-39-62cms-fhd-wva-ag-120hz-250-nits-win-11-mso21-backlit-kb-silver-d560866win9s-1-65kgs",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-5502-15-6-inch39-6-cm-fhd-11th-gen-laptop-i5-1135g7-8gb-512-ssd-mx330-2gb-card-nvidia-graphics-card-win-10-ms-office-hs-silver-d560364win9s",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-inspiron-d560776win9s-core-i5-12th-gen-1235u-16-gb-512-gb-ssd-windows-11-home-inspiron-7420-2-in-1-laptop-14-inch-platinum-silver-1-57-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-ryzen-3-dual-core-8gb-256gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/dell-vostro-3420-business-laptop-core-i5-11th-gen-8-gb-512-gb-ssd-windows-11-home-3420-business-laptop-14-inch-grey-silver-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/epson-m2140-ecotank-duplex-ink-tank-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-14s-ryzen-5-5500u-8gb-ram-512gb",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15-eg3036tu-laptop-13th-gen-core-i7-16gb-1tb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15-fc0025au-laptop-amd-ryzen-3-7320u-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-15s-fq5112tu-intel-core-i5-12th-gen-1235u-16-gb-512-gb-ssd-windows-11-home-thin-and-light-laptop-15-6-inch-jet-black-1-69-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-2023-intel-core-i5-13th-gen-1335u-8-gb-1-tb-ssd-windows-11-home-15-fd0012tu-thin-and-light-laptop-15-6-inch-natural-silver-1-6-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-amd-ryzen-3-5300u-15-6-inch-fhd-anti-glare-display-laptop-15s-eq2213au",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-eq2144au-laptop-ryzen-5-5500u-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-eq2223au-laptop-amd-ryzen-5-5500u-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-fq2738tu-laptop-11th-gen-core-i3-8gb-512gb-ssd-win-11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-fq3066tu-celeron-dual-core-n4500-8-gb-512-gb-ssd-windows-11-home-thin-and-light-laptop-15-6-inch-jet-black-1-69-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-fq5007tu-intel-core-i3-12th-gen-1215u-8-gb-512-gb-ssd-windows-11-home-thin-and-light-laptop-15-6-inch-natural-silver-1-69-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-fr4000tu-laptop-11th-gen-core-i5-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-fr4001tu-core-i5-11th-gen-thin-and-light-laptop",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-15s-intel-core-i5-12th-gen-1240p-8-gb-512-gb-ssd-windows-11-home-15s-fq5010tu-thin-and-light-laptop-15-6-inch-natural-silver-1-69-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-319-inkjet-multi-function-color-usb-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-675-ink-tank-multi-function-colour-wi-fi-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-core-i5-12th-gen-8-gb-8-gb-ssd-windows-11-home-intel-integrated-intel-hd-15-fa1124tx-gaming-laptop-15-6-inch",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-deskjet-2332-inkjet-multi-function-color-usb-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-deskjet-ink-advantage-2338-all-in-one-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ink-tank-316-colour-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ink-tank-416-colour-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-intel-core-i5-13th-gen-16-gb-512-gb-ssd-windows-11-home-intel-integrated-intel-hd-14-ek1074tu-2-in-1-gaming-laptop-14-inch-silver-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop14-ep0341tu-silver",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-14s-12th-gen-intel-core-i5-1240p-14-inch-35-6-cm-fhd-8gb-ddr4-512gb-ssd-intel-iris-xe-graphics-backlit-kb-thin-light-dual-speakers-win-11-mso-2021-silver-1-46-kg-dq5007tu",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-15-amd-ryzen-5-7520u-15-6-inch-39-6-cm-fhd-16gb-lpddr5-512gb-ssd-amd-radeon-graphics-fhd-camera-w-privacy-shutter-backlit-kb-win-11-mso-2021-silver-1-59-kg-fc0030au",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-15s-fr2515tu-11th-gen-intel-core-i3-1115g4",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-39-6-cm-15s-fq5185tu",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-bag-15-6-inch",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-fc0028au-amd-ryzen-5-7520u-15-6-inch-39-6-cm-fhd-8gb-lpddr5-512gb-ssd-thin-light-amd-radeon-graphics-backlit-kb-dual-speakers-win-11-mso-2021-silver-1-59-kg",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laptop-fc0030au-amd-ryzen-5-7520u-15-6-inch-fhd-16gb-lpddr5-512gb-ssd-amd-radeon-graphics-fhd-camera-w-privacy-shutter-backlit-kb-win-11-mso-2021-silver-1-59-kg",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laserjet-108w-laser-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laserjet-138fnw-print-copy-scan-fax-wi-fi-printer-compact-design-reliable-and-fast-printing-network-support",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laserjet-m126a-bw-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laserjet-pro-m132nw-monochrome-multi-functional-laser-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laser-jet-tank-mfp-1005w-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-laser-mfp-136a-multi-function-monochrome-laser-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-omen-16-xf0060ax-gaming-laptop-amd-ryzen-7-7840hs-16gb-1tb-ssd-win11-8gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-omen-gaming-laptop-16-13th-gen-intel-core-i7-13700hx-16-1-inch-40-9-cm-nvidia-geforce-rtx-4060-fhd-16gb-ddr5-512gb-ssd-rgb-backlit-kb-win-11-mso-2021-black-2-35-kg-wf0055tx",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-14-12th-gen-i5-1235u-14-inch-35-6-cm-fhd-anti-glare-16gb-ddr4-1tb-ssd-intel-iris-xe-graphics-bo-fpr-backlit-kb-win-11mso-natural-silver-1-41-kg-14-dv2153tu",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-14-dv2015tu-laptop-12th-gen-core-i7-16gb-1tb-ssd-win-11",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-14-ec1003au-laptop-ryzen-5-8gb-512gb-ssd-win11-homews-11-home-thin-and-light-laptop-13-3-inch-pale-rose-gold-0-97-kg-with-ms-office-copy",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-15-amd-ryzen-5-hexa-core-13th-gen-amd-ryzen-5-5625u-8-gb-512-gb-ssd-windows-11-home-15-eh2050au-laptop-15-inch-natural-silver-1-75-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-15-eg3027tu-laptop-13th-gen-core-i5-16gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-aero-2023-13-be2048au-ryzen-7-octa-core-7735u-16-gb-1-tb-ssd-windows-11-home-thin-and-light-laptop-13-3-inch-natural-silver-0-97-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-aero-2023-13-be2056au-ryzen-5-hexa-core-7535u-16-gb-512-gb-ssd-windows-11-home-thin-and-light-laptop-13-3-inch-pale-rose-gold-0-97-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-intel-core-i3-11th-gen-1125g4-8-gb-512-gb-ssd-windows-11-home-14-dy0207tu-thin-and-light-laptop-14-inch-natural-silver-1-52-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-pavilion-x360-i7",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ryzen-3-dual-core-3rd-gen-15s-eq1550au-8-gb-512-gb-ssd-windows-11-home-laptop-15-6-inch-silver-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ryzen-5-15-fb1001ax-hexa-core-8-gb-512-gb-ssd-windows-11-home-4-gb-graphics-laptop-15-6-inch-black-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ryzen-5-hexa-core-8-gb-512-gb-ssd-windows-11-home-4-gb-graphics-15-fb0147ax-laptop-15-6-inch-blue-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-slim-desktop-s01-pf2888in-pc",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-smart-tank-516-wireless-all-in-one-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-smart-tank-525-all-in-one-colour-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-smart-tank-530-dual-band-colour-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-ultra-4826-inkjet-multi-function-wi-fi-printer",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-v20-19-5-inch-hd-plus-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-12th-gen-intel-core-i7-15-6-inch-fhd-gaming-laptop-15-fa0353tx-16gb-ram-512gb-ssd-rtx-3050-4gb-graphics-144hz-9ms-response-time-win-11-mso-backlit-kb-bo-audio",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-15-fa0555tx-laptop-12th-gen-core-i5-16gb-512gb-ssd-win11-home-4gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-15-fb0040ax-gaming-laptop-amd-ryzen-5-5600h-8gb-512gb-ssd-win11-4gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-16-s0095ax-gaming-laptop-amd-ryzen-7-7840hs-16gb-512b-ssd-win11-6gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-gaming-laptop-amd-ryzen-5-5600h-15-6-inch-15-fb0777ax-fhd-ips-gaming-laptop-8gb-ram-512gb-ssd-amd-radeon-rx-6500m-graphics4gb-gddr6-144hz-9ms-response-time-backlit-kb-bo-win-11",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/hp-victus-gaming-laptop-amd-ryzen-5-5600h15-6inch39-6cm-fhd-gaming-laptop-8gb-ram-512gb-ssd-nvidia-geforce-gtx-1650-4gb-gddr6-graphics-backlit-kb-win-11-bo-alexa-xboxpass-15-fb0122ax",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-d19-10-18-5-inch-wled-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-3-82h802l3in-laptop-11th-gen-core-i3-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-3-amd-ryzen-5-5500u-laptop-8gb-512gb",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-5-11th-gen-intel-core-i5-15-6-inch-fhd-laptop-8gb-1tb-256gb-ssd-win-10-office-2019-2gb-graphics-mx450-graphite-grey-1-5kg-82fg0126in",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-gaming-3-15ach6-82k2022yin-laptop-amd-ryzen-5-5600h-8gb-512gb-ssd-win11-home-4gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-gaming-3-82k2022uin",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-1-82r400bgin",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-1-ryzen-3-7320u-82vg009min",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-3-82h803b6in-laptop-11th-gen-core-i7-16gb-512gb-ssd-win11-2",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-3-82rk00vwin-laptop-12th-gen-core-i3-8gb-512gb-ssd-win11",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-3-chromebook-82c1002eha",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-3-core-i5-11th-gen-1135g7-8-gb-512-gb-ssd-windows-11-home-15itl6-thin-and-light-laptop-15-6-inch-arctic-grey-1-65-kg-with-ms-office",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-ideapad-slim-3i-82x70032in-laptop-13th-gen-core-i3-8gb-512gb-ssd-win11-home",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-laptop-bag-15-6-inch-backpack-black-red",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-v15-igl-laptop-intel-celeron-n4020-4gb-ram-256gb",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/lenovo-yoga-slim-7-11-core-i5-16gb-512gb-ssd",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/logitech-mk120-wired-combo-keyboard-and-mouse",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/microsoft-office-365-home-for-6-users-12-month-1-year-subscription-windows-mac-ios-android-activation-key-card",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/microtek-650va-ups",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/oneplus-10-pro-5g-volcanic-black-12gb-ram-256gb-storage",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/p-omen-16-wd0770tx-gaming-laptop-13th-gen-core-i5-16gb-512gb-ssd-win11-home-6gb-graph",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-24-inch-fhd-144hz-gaming-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-a54-5g-8gb-ram-50-mp-no-shake-cam-ois-ip67-gorilla-glass-5-voice-focus",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-book-4-np750xgj-kg2in-laptop-13th-gen-intel-core-i5-1335u-16gb-512gb-ssd-win11",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-buds2-true-wireless-earbuds-noise-cancelling-ambient-sound-bluetooth-lightweight-comfort-fit-touch-control",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s20-fe-5g-cloud-navy-8gb-ram-128gb-storage",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-s23-ultra-5g-green",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-watch4-classic-lte-4-6cm-black-sm-r895f",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/samsung-galaxy-z-fold4-5g-phantom-black-12gb-ram-256gb-storage",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/super-soul-foundation",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/wd-desktop-internal-hard-disk-drive-1tb",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/windows-10-pro-32-64-bit-full-verson-single-user-license-english-intl-2023-for-1pc",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/xiaomi-11t-pro-5g-moonlight-white-mobile-phone",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-feather-wired-optical-gaming-mouse",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-k35-wired-usb-multi-device-keyboard-black",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-msc200-cpu-fan",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-companion-107-wireless-keyboard-and-mouse-combo-with-nano-receiver-black",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-cronus-premium-gaming-cabinet",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-transformer-m-optical-usb-gaming-mouse-with-led-effectblack",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-u1200-ups",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-u735-ups",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebronics-zeb-vs16hdl-hd-led-backlit-vs16hd-monitor",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebster-19-led-monitor-with-hdmi-zeb-v19hd-hdmivga-big-beat-fast-charge-data-cable-comboby-maxy",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
+      "source": "/product/zebster-monitor-with-hdmi-zeb-v19hd-hdmivga",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
       "source": "/overview",
       "destination": "/about",
       "permanent": true

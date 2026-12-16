@@ -1,4 +1,4 @@
-import { serverCatalogue } from './catalogue-source';
+import { hasBackend, serverCatalogue } from './catalogue-source';
 
 export type Product = {
   id: string;
@@ -2116,4 +2116,7 @@ const BUILT_IN: Product[] = [
   }
 ];
 
-export const products: Product[] = serverCatalogue()?.products ?? BUILT_IN;
+/** The live catalogue. The built-in list above is only for a site with no
+ *  backend set up: where the backend could not be reached, the shop is
+ *  empty rather than showing old products at old prices. */
+export const products: Product[] = serverCatalogue()?.products ?? (hasBackend ? [] : BUILT_IN);

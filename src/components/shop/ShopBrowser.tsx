@@ -118,7 +118,7 @@ export default function ShopBrowser({
         playThrough: def.playThrough,
         vimeoEmbedUrl: def.vimeoEmbedUrl,
       };
-    });
+    }).filter((slide) => slide.products.length > 0); // no slide for a brand with nothing on sale
 
     return { dealProduct, promoProducts, gridProducts, topFive, brandSlides };
   }, [products, live]);

@@ -22,7 +22,9 @@ export type Category = {
   description: string;
 };
 
-export const categories: Category[] = [
+/** Every category the shop can have, for the admin. The shop itself shows
+ *  `categories`: only those with a live product. */
+export const allCategories: Category[] = [
   { slug: 'laptops', icon: Laptop, name: 'Laptops', tagline: 'Ultrabooks, gaming rigs & pro machines', description: 'Business-grade portables and gaming powerhouses from every major brand — configured, imaged and warranty-backed.' },
   { slug: 'mobile-phones', icon: Smartphone, name: 'Mobile Phones', tagline: 'Flagships, mid-range & budget picks', description: 'The latest 5G smartphones from brands you trust, with genuine warranty and enterprise supply options.' },
   { slug: 'tablets', icon: Tablet, name: 'Tablets', tagline: 'Big screens that go anywhere', description: 'Android tablets and iPads for study, work and entertainment, with genuine brand warranty.' },
@@ -160,6 +162,12 @@ export const products: Product[] = rawProducts.map((p) => {
   const brand = canonicalBrand.get(p.brand.trim().toLowerCase()) ?? p.brand;
   return brand === p.brand ? p : { ...p, brand };
 });
+
+/** The categories shown to shoppers (menus, footer, home page, shop): only
+ *  those with at least one live product, so a category with nothing on sale
+ *  is not offered. One comes back by itself once a product in it is live. */
+const liveCategorySlugs = new Set(products.map((p) => p.category));
+export const categories: Category[] = allCategories.filter((c) => liveCategorySlugs.has(c.slug));
 
 export const formatINR = (value: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);

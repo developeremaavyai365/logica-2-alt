@@ -1,4 +1,4 @@
-import { categories } from './data';
+import { categories, products } from './data';
 
 const sub = (parent: string, label: string, keyword: string) => ({
   label,
@@ -113,11 +113,13 @@ export function findSubCategory(categorySlug: string, key: string | null | undef
   return subCategoriesOf(categorySlug).find((s) => s.keyword === wanted);
 }
 
-export const SHOP_MEGA: ShopMegaCategory[] = categories.map((c) => ({
-  label: c.name,
-  href: `/shop/${c.slug}`,
-  children: SUB_MAP[c.slug]?.map((s) => sub(c.slug, s.label, s.keyword)),
-}));
+/** The shop menu: the categories with live products, each with only the
+ *  sub-categories that have one (no "iPads" entry with no iPad on sale). */
+export const SHOP_MEGA: ShopMegaCategory[] = categories.map((c) => {
+  const inCategory = products.filter((p) => p.category === c.slug);
+  const children = SUB_MAP[c.slug]?.filter((s) => inCategory.some((p) => s.test(p.name))).map((s) => sub(c.slug, s.label, s.keyword));
+  return { label: c.name, href: `/shop/${c.slug}`, children: children?.length ? children : undefined };
+});
 
 export const ABOUT_MENU = [
   { label: 'Overview', href: '/about' },

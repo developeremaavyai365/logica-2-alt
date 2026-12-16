@@ -3,7 +3,7 @@ import { CreditCard, Loader2, Pencil, Plus, RefreshCw, ShieldPlus, Trash2, Walle
 import AdminShell from './AdminShell';
 import { HelpTip } from './admin-ui';
 import { ApiError, apiFetch } from '../../lib/api-client';
-import { categories, products } from '../../data';
+import { allCategories as categories, products } from '../../data';
 import {
   EMI_MONTH_CHOICES,
   bankSaving,
