@@ -46,21 +46,23 @@ Also found as it was: **no Google email signing record (DKIM)** at
 
 ---
 
-## Pending: add the shop address at DomainOnAir (cPanel)
-
-- **Asked by:** Armaan, for the shop and company website split.
-- **Who makes the change:** Goutam (holds the Eastern Logica Infoway cPanel login), or Armaan with access.
-- **Before:** see the snapshot above. There is no `shop` record.
-- **Change, two records added and nothing edited or deleted:**
-  - CNAME `shop` → the value Vercel shows (begins `b53e94a6e11e815b.vercel-dns-0…`)
-  - TXT `_vercel` → the value Vercel shows (begins `vc-domain-verify=shop.logicainfoway.com,…`). This is
-    **added next to** the two existing `_vercel` records, and must not replace them.
-- **Result:** *to be filled in after the change.*
-- **Undo:** delete just those two records.
-
----
-
 ## 16 Dec 2026
+
+### ~3:20 PM: shop address added at DomainOnAir (cPanel)
+- **Asked by:** Armaan, for the shop and company website split.
+- **Done by:** Armaan, in the cPanel of account `logicainfoway` (server 66.116.199.138) → Zone Editor → logicainfoway.com. Login details from Goutam.
+  (The Eastern Logica Infoway cPanel, account `easternlogica` for easternlogica.com, was opened first and left unchanged.)
+- **Before:** see the snapshot above. There was no `shop` record.
+- **Change, two records added and nothing edited or deleted:**
+  - CNAME `shop` → `b53e94a6e11e815b.vercel-dns-017.com` (TTL 14400)
+  - TXT `_vercel` → `vc-domain-verify=shop.logicainfoway.com,9f6d60ce4bb88afa64ee` (TTL 14400), added next to the two existing `_vercel` records
+- **Result (checked ~3:25 PM):**
+  - Both records answer from DomainOnAir, Google (8.8.8.8) and Cloudflare (1.1.1.1).
+  - The two older `_vercel` records are still there.
+  - Every other record matches the snapshot above: website, www, api, Google email (MX), SPF, DMARC and the unknown TXT.
+  - https://shop.logicainfoway.com answers with the shop, with a valid secure padlock. The shop home and product pages load with correct prices, and About and Investor Relations go to www.logicainfoway.com. Search engines are told not to list it yet (`X-Robots-Tag: noindex`).
+  - The company address www.logicainfoway.com is unchanged.
+- **Undo:** delete just those two records.
 
 ### ~12:42 PM: shop address added in Vercel
 - **Asked by / done by:** Armaan, in Vercel → project logica-2-alt → Settings → Domains.
