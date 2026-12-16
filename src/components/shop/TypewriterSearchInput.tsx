@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'rea
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, CornerDownLeft, Search, Tag, X } from 'lucide-react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { categories, formatINR } from '../../data';
+import { categories, formatINR, products } from '../../data';
 import { productTitle, type ProductColour } from '../../product-colours';
 import type { Product } from '../../products-data';
 import {
@@ -12,12 +12,17 @@ import {
   type SearchDestination,
 } from '../../shop-search';
 
-// Every phrase below is a close match to a real product in products-data.ts
-// (MacBook Air, HP laptop, Galaxy S25 Ultra, Brother printer, monitor,
-// Logitech) — verified against the catalogue rather than invented.
 const MICRO_LABEL = 'font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-shop-ink/45';
 
-const PHRASES = ['MacBook Air', 'HP laptop', 'Galaxy S25 Ultra', 'Brother printer', 'monitor', 'Logitech mouse'];
+// Search hints. Only those that match a live product are shown (every word
+// in a product name), so the box never suggests something not on sale.
+const HINTS = [
+  'Galaxy S25 Ultra', 'iPhone 17', 'realme P4 Power', 'Galaxy Tab A11+', 'vivo V70', 'Redmi 15C', 'OPPO Reno16', 'Pixel 10a',
+  'MacBook Air', 'HP laptop', 'Brother printer', 'Logitech mouse',
+];
+const words = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean);
+const matching = HINTS.filter((h) => products.some((p) => words(h).every((w) => p.name.toLowerCase().includes(w) || p.category.includes(w))));
+const PHRASES = matching.length ? matching : ['phones'];
 
 const CATEGORY_ICON = new Map(categories.map((c) => [c.slug, c.icon]));
 
