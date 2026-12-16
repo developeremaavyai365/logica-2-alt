@@ -260,9 +260,10 @@ export function specsFromHighlights(brand: string, highlights: string[]) {
   const frontMp: string[] = [];
   figures.forEach((m, i) => {
     const until = figures[i + 1]?.index ?? body.length;
-    // Only to the end of its sentence: "2MP macro lens for detailed shots.
-    // The Front Camera supports…" is not a 2MP front camera.
-    const after = body.slice(m.index! + m[0].length, Math.min(until, m.index! + m[0].length + 45)).split(/\.\s|;/)[0];
+    // Only to the end of its clause: neither "2MP macro lens for detailed
+    // shots. The Front Camera supports…" nor "2MP macro lens, or snap clear
+    // selfies on the 12MP front camera" is a 2MP front camera.
+    const after = body.slice(m.index! + m[0].length, Math.min(until, m.index! + m[0].length + 45)).split(/\.\s|;|,/)[0];
     (/front|selfie/i.test(after) ? frontMp : rearMp).push(`${Number(m[1])} MP`);
   });
   const primaryCamera = rearMp.length ? rearMp.join(' + ') : null;

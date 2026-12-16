@@ -240,6 +240,9 @@ describe('reading specs from words', () => {
     ]);
     expect(s.primaryCamera).toBe('50 MP + 5 MP + 2 MP');
     expect(s.secondaryCamera).toBeNull();
+    const d = specsFromHighlights('Samsung', ['Capture close-ups with the 50MP main camera, 5MP ultra-wide camera, and 2MP macro lens, or snap clear selfies on the 12MP front camera.']);
+    expect(d.primaryCamera).toBe('50 MP + 5 MP + 2 MP');
+    expect(d.secondaryCamera).toBe('12 MP');
   });
 
   it('gives the cores and speed when the chip is not named', () => {
