@@ -70,7 +70,7 @@ Also found as it was: **no Google email signing record (DKIM)** at
 - **Change:** added `shop.logicainfoway.com` (Production).
 - **Result:** Vercel shows "Verification Required". It reports that the domain
   is *linked to another Vercel account* (this was the case before we started)
-  and asks for the two records in the pending entry above.
+  and asks for the two records added at 3:20 PM (entry above).
 - **Undo:** remove the domain from that list.
 
 ### ~12:30 PM: shop server allows the shop address
