@@ -20,7 +20,7 @@ All times are India time (IST).
 
 ## Snapshot: domain settings (DNS) before any change at DomainOnAir
 
-Taken on **16 Dec 2026, about 1:15 PM**, from Google's public DNS (8.8.8.8),
+Taken on **16 Dec 2026, about 2:30 PM**, from Google's public DNS (8.8.8.8),
 *before* anyone made changes in the Eastern Logica Infoway cPanel. This is how
 the domain was found.
 
