@@ -866,31 +866,35 @@ export default function ProductPage() {
         <div className="mt-5 flex min-w-0 flex-col gap-5">
             {highlights.length > 0 && (
               <Card label="Highlights">
-                <ul className="grid grid-cols-1 gap-px bg-shop-line sm:grid-cols-2 lg:grid-cols-3">
+                {/* All the highlights in one row: side by side in equal
+                    columns on a wide screen, and a row that swipes sideways
+                    on a narrower one, where five columns cannot fit. */}
+                <ul
+                  className="scrollbar-none flex snap-x snap-mandatory gap-px overflow-x-auto bg-shop-line lg:grid lg:overflow-visible"
+                  style={{ gridTemplateColumns: `repeat(${highlights.length}, minmax(0, 1fr))` }}
+                >
                   {highlights.map((h) => {
                     const Icon = iconForSpec(h);
                     const split = /^([^:]{2,40}):\s+(.+)$/s.exec(h);
                     return (
-                      <li key={h} className="flex items-start gap-3.5 bg-white px-5 py-4">
+                      <li
+                        key={h}
+                        className="flex w-[78%] max-w-[300px] shrink-0 snap-start flex-col gap-3 bg-white px-4 py-4 sm:w-[40%] lg:w-auto lg:max-w-none"
+                      >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-shop-canvas">
                           <Icon className="h-5 w-5 text-shop-ink" />
                         </span>
                         {split ? (
-                          <span className="min-w-0 pt-0.5">
-                            <span className="block font-dm-sans text-base font-bold leading-snug text-shop-ink">{split[1]}</span>
-                            <span className="mt-1 block text-[15px] font-medium leading-relaxed text-shop-ink/85">{split[2]}</span>
+                          <span className="min-w-0">
+                            <span className="block font-dm-sans text-[15px] font-bold leading-snug text-shop-ink">{split[1]}</span>
+                            <span className="mt-1 block text-sm font-medium leading-relaxed text-shop-ink/85">{split[2]}</span>
                           </span>
                         ) : (
-                          <span className="min-w-0 pt-2 text-[15px] font-semibold leading-relaxed text-shop-ink">{h}</span>
+                          <span className="min-w-0 text-sm font-semibold leading-relaxed text-shop-ink">{h}</span>
                         )}
                       </li>
                     );
                   })}
-                  {/* Blank cells, so the last row of the grid ends in white. */}
-                  {highlights.length % 2 === 1 && <li className="hidden bg-white sm:block lg:hidden" aria-hidden="true" />}
-                  {Array.from({ length: (3 - (highlights.length % 3)) % 3 }, (_, i) => (
-                    <li key={`fill-${i}`} className="hidden bg-white lg:block" aria-hidden="true" />
-                  ))}
                 </ul>
               </Card>
             )}
