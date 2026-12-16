@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/:section(about|investor|careers|media|advertisement|basis-of-allotment|authorized-person|grievance-redressal)/:rest*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.logicainfoway.com"
+        }
+      ],
+      "destination": "https://logicainfoway.com/:section/:rest*",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.logicainfoway.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/product/samsung-galaxy-s25-ultra-5g",
       "destination": "/product/samsung-galaxy-s25-ultra-5g-titanium-silverblue-12-gb-ram-256-gb-storage",
       "permanent": true
@@ -2579,6 +2601,23 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.logicainfoway.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

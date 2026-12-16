@@ -1,5 +1,6 @@
-import { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { isShopSite, otherSiteUrl } from './site';
 import { LayoutGroup } from 'framer-motion';
 import { useLiveCatalogueVersion } from './live-catalogue';
 import Home from './pages/Home';
@@ -47,15 +48,34 @@ import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
 import ScrollToTop from './components/ScrollToTop';
 
+/** A page that lives on the other website (see site.ts) is sent there with
+ *  the same path, so every link in the code works from either site. */
+function SiteGate({ children }: { children: ReactNode }) {
+  const { pathname, search, hash } = useLocation();
+  const target = otherSiteUrl(pathname);
+  useEffect(() => {
+    if (target) window.location.replace(target + search + hash);
+  }, [target, search, hash]);
+  return target ? null : <>{children}</>;
+}
+
+/** On the shop site the shop is the home page, so "/shop" moves to "/",
+ *  keeping any search or filter in the address. */
+function ShopHomeAlias() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: '/', search }} replace />;
+}
+
 function App() {
   // Re-render everything when fresh SAP prices and stock arrive.
   useLiveCatalogueVersion();
   return (
     <LayoutGroup>
       <ScrollToTop />
+      <SiteGate>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
+        <Route path="/" element={isShopSite ? <Shop /> : <Home />} />
+        <Route path="/shop" element={isShopSite ? <ShopHomeAlias /> : <Shop />} />
         <Route path="/shop/:category" element={<CategoryPage />} />
         <Route path="/product/:id" element={<ProductPage />} />
         <Route path="/about" element={<About />} />
@@ -194,6 +214,7 @@ function App() {
         )}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </SiteGate>
     </LayoutGroup>
   );
 }

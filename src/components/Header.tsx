@@ -4,6 +4,44 @@ import { ChevronDown, Heart, LayoutDashboard, LogOut, MapPin, Menu, Package, Sho
 import { useShopStore } from '../store';
 import { useAuthStore } from '../auth-store';
 import { SHOP_MEGA } from '../nav-data';
+import { isShopSite, SPLIT_LIVE, SHOP_HOME, siteHref } from '../site';
+
+/** Which bar to show (see site.ts): the shop's, the company site's, or the
+ *  combined one the company address keeps until the shop address is live. */
+const SITE: 'shop' | 'company' | 'both' = isShopSite ? 'shop' : SPLIT_LIVE ? 'company' : 'both';
+
+const COMPANY_LINKS = [
+  { label: 'About', to: '/about' },
+  { label: 'Investor Relations', to: '/investor' },
+  { label: 'Careers', to: '/careers' },
+  { label: 'Contact Us', to: '/contact' },
+];
+
+/** The shop bar names its categories while they fit (four); past that the
+ *  category bar under the shop's search lists them all. */
+const SHOP_CATEGORY_LINKS = SHOP_MEGA.length <= 4 ? SHOP_MEGA.map((c) => ({ label: c.label, to: c.href })) : [];
+
+const NAV_ITEMS: { label: string; to: string }[] =
+  SITE === 'shop'
+    ? [{ label: 'Home', to: '/' }, ...SHOP_CATEGORY_LINKS, { label: 'Contact Us', to: '/contact' }]
+    : SITE === 'company'
+      ? [{ label: 'Home', to: '/' }, ...COMPANY_LINKS]
+      : [{ label: 'Home', to: '/' }, { label: 'Shop', to: '/shop' }, ...COMPANY_LINKS];
+
+/** A link that may lead to the other site: a plain link there, an in-app
+ *  link here. */
+function NavTo({ to, className, onClick, children }: { to: string; className?: string; onClick?: () => void; children: React.ReactNode }) {
+  const href = siteHref(to);
+  return /^https?:/.test(href) ? (
+    <a href={href} className={className} onClick={onClick}>
+      {children}
+    </a>
+  ) : (
+    <Link to={href} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  );
+}
 
 /* One plain stripe rather than a floating pill: the items sit as bare text on
    the white bar, each with a rule that grows from the left on hover. Written
@@ -43,48 +81,42 @@ export default function Header() {
       <nav
         className="relative top-0 left-0 right-0 z-30 flex items-center justify-end gap-3 border-b border-black/10 bg-white px-4 py-4 sm:px-6 sm:py-5 md:px-10"
       >
-        <Link to="/" className="mr-auto flex items-center shrink-0">
+        <Link to="/" className="mr-auto flex items-center shrink-0 gap-2.5">
           <img src="/logica-logo-shine.png" alt="Logica Infoway" className="h-11 w-auto object-contain sm:h-12 md:h-14" />
+          {SITE === 'shop' && (
+            <span className="rounded-full bg-black px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">Shop</span>
+          )}
         </Link>
 
         {/* The links sit in the true centre of the bar from xl up, with the
             logo on the left and the cart / account group on the right. Below
             xl there is not room to centre them clear of that group, so they
-            sit just before it instead. */}
+            sit just before it instead. Each is a plain link, no dropdown: the
+            shop's sub-categories sit under its search bar, and About and
+            Investor Relations keep their sections as tabs on the page. */}
         <div className="mr-4 hidden items-center gap-7 lg:flex xl:absolute xl:left-1/2 xl:mr-0 xl:-translate-x-1/2 xl:gap-9">
-          <Link to="/" className={NAV_LINK}>
-            Home
-          </Link>
-
-          {/* Shop — a plain link, no dropdown. The categories and their
-              sub-category menus live on the shop page, under the search bar. */}
-          <Link to="/shop" className={NAV_LINK}>
-            Shop
-          </Link>
-
-          {/* About — a plain link, no dropdown. Overview, Board and
-              Committees are tabs on the About page itself. */}
-          <Link to="/about" className={NAV_LINK}>
-            About
-          </Link>
-
-          {/* Investor Relations — a plain link, no dropdown. The categories
-              live on the hub page itself, as on a standard IR site. */}
-          <Link to="/investor" className={`${NAV_LINK} whitespace-nowrap`}>
-            Investor Relations
-          </Link>
-
-          <Link to="/careers" className={NAV_LINK}>
-            Careers
-          </Link>
-          <Link to="/contact" className={`${NAV_LINK} whitespace-nowrap`}>
-            Contact Us
-          </Link>
+          {NAV_ITEMS.map((item) => (
+            <NavTo key={item.to} to={item.to} className={`${NAV_LINK} whitespace-nowrap`}>
+              {item.label}
+            </NavTo>
+          ))}
         </div>
+
+        {/* The company site sells nothing itself: one button to the shop
+            stands where the cart and account sit on the shop. */}
+        {SITE === 'company' && (
+          <a
+            href={SHOP_HOME}
+            className="hidden rounded-full bg-[#000000] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1a1a1a] lg:inline-flex"
+          >
+            Shop online
+          </a>
+        )}
 
         {/* No pill around these either — the whole bar is meant to read as one
             flat stripe, so the icons hover on their own rather than sitting in
             a tray. */}
+        {SITE !== 'company' && (
         <div className="flex items-center gap-1 text-[#1a1a1a] sm:gap-2">
           <Link
             to="/wishlist"
@@ -111,9 +143,10 @@ export default function Header() {
             )}
           </Link>
         </div>
+        )}
 
         {/* Auth: login/sign up links, or account dropdown once signed in */}
-        {user ? (
+        {SITE === 'company' ? null : user ? (
           <div className="relative hidden lg:block">
             <button
               type="button"
@@ -255,59 +288,42 @@ export default function Header() {
         className={`lg:hidden fixed top-0 right-0 bottom-0 z-20 w-[85%] max-w-sm bg-white/95 backdrop-blur-xl shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex flex-col h-full pt-24 px-6 pb-8 overflow-y-auto">
-          <Link to="/" onClick={() => setMenuOpen(false)} className="text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10">
-            Home
-          </Link>
-
-          {/* Shop accordion */}
-          <button
-            onClick={() => setMobileSection((s) => (s === 'shop' ? null : 'shop'))}
-            className="flex items-center justify-between text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10"
-          >
-            Shop
-            <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${mobileSection === 'shop' ? 'rotate-180' : ''}`} />
-          </button>
-          {mobileSection === 'shop' && (
-            <div className="py-2 pl-3 space-y-2">
-              {SHOP_MEGA.map((cat) => (
-                <Link
-                  key={cat.href}
-                  to={cat.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block text-sm text-[#6b6b6b] py-1"
+          {(SITE === 'shop' ? [{ label: 'Home', to: '/' }, ...SHOP_MEGA.map((c) => ({ label: c.label, to: c.href })), { label: 'Contact Us', to: '/contact' }] : NAV_ITEMS).map((item) =>
+            /* On the combined site Shop opens out into its categories. */
+            SITE === 'both' && item.to === '/shop' ? (
+              <div key={item.to} className="flex flex-col">
+                <button
+                  onClick={() => setMobileSection((s) => (s === 'shop' ? null : 'shop'))}
+                  className="flex items-center justify-between text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10"
                 >
-                  {cat.label}
-                </Link>
-              ))}
-            </div>
+                  Shop
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${mobileSection === 'shop' ? 'rotate-180' : ''}`} />
+                </button>
+                {mobileSection === 'shop' && (
+                  <div className="py-2 pl-3 space-y-2">
+                    {SHOP_MEGA.map((cat) => (
+                      <Link key={cat.href} to={cat.href} onClick={() => setMenuOpen(false)} className="block text-sm text-[#6b6b6b] py-1">
+                        {cat.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <NavTo key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className="block text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10">
+                {item.label}
+              </NavTo>
+            ),
           )}
 
-          {/* About — a plain link, matching the desktop bar. */}
-          <Link
-            to="/about"
-            onClick={() => setMenuOpen(false)}
-            className="block text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10"
-          >
-            About
-          </Link>
+          {SITE === 'company' && (
+            <a href={SHOP_HOME} className="mt-6 w-full rounded-full bg-[#000000] py-3 text-center text-sm font-semibold text-white">
+              Shop online
+            </a>
+          )}
 
-          {/* Investor Relations — a plain link on mobile too, matching the
-              desktop bar. The categories are on the hub page. */}
-          <Link
-            to="/investor"
-            onClick={() => setMenuOpen(false)}
-            className="block text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10"
-          >
-            Investor Relations
-          </Link>
-
-          <Link to="/careers" onClick={() => setMenuOpen(false)} className="text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10">
-            Careers
-          </Link>
-          <Link to="/contact" onClick={() => setMenuOpen(false)} className="text-lg font-semibold text-[#000000] py-3 border-b border-[#000000]/10">
-            Contact
-          </Link>
-
+          {SITE !== 'company' && (
+          <>
           <div className="mt-6 flex flex-col gap-4">
             <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 text-sm font-medium text-[#000000]">
               <Heart className="w-4 h-4" />
@@ -364,6 +380,8 @@ export default function Header() {
               </div>
             )}
           </div>
+          </>
+          )}
         </div>
       </div>
     </>

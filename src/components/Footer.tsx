@@ -1,6 +1,49 @@
 import { Link } from 'react-router-dom';
 import { categories, socials } from '../data';
 import { SOCIAL_ICONS } from './SocialIcons';
+import { isShopSite, SPLIT_LIVE, SHOP_HOME, siteHref } from '../site';
+
+/** The first column's links, per site (see site.ts). */
+const USEFUL_LINKS: { label: string; to: string }[] = isShopSite
+  ? [
+      { label: 'Shop Home', to: '/' },
+      { label: 'Cart', to: '/cart' },
+      { label: 'Wishlist', to: '/wishlist' },
+      { label: 'My Orders', to: '/orders' },
+      { label: 'Contact Us', to: '/contact' },
+      { label: 'About Logica Infoway', to: '/about' },
+      { label: 'Investor Relations', to: '/investor' },
+    ]
+  : [
+      { label: 'Home', to: '/' },
+      { label: 'About Us', to: '/about' },
+      { label: 'Careers', to: '/careers' },
+      { label: 'Investor', to: '/investor' },
+      { label: 'Media', to: '/about/media' },
+      { label: 'Contact Us', to: '/contact' },
+      ...(SPLIT_LIVE
+        ? [{ label: 'Shop Online', to: SHOP_HOME }]
+        : [
+            { label: 'Shop', to: '/shop' },
+            { label: 'Cart', to: '/cart' },
+            { label: 'Wishlist', to: '/wishlist' },
+          ]),
+    ];
+
+/** A footer link that may lead to the other site. */
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  const href = /^https?:/.test(to) ? to : siteHref(to);
+  const cls = 'hover:text-white transition-colors';
+  return /^https?:/.test(href) ? (
+    <a href={href} className={cls}>
+      {children}
+    </a>
+  ) : (
+    <Link to={href} className={cls}>
+      {children}
+    </Link>
+  );
+}
 
 export default function Footer() {
   return (
@@ -9,15 +52,11 @@ export default function Footer() {
         <div>
           <h4 className="font-dm-sans text-white font-medium mb-3" style={{ letterSpacing: '-0.02em' }}>Useful Links</h4>
           <ul className="space-y-2">
-            <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-            <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
-            <li><Link to="/careers" className="hover:text-white transition-colors">Careers</Link></li>
-            <li><Link to="/investor" className="hover:text-white transition-colors">Investor</Link></li>
-            <li><Link to="/about/media" className="hover:text-white transition-colors">Media</Link></li>
-            <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-            <li><Link to="/shop" className="hover:text-white transition-colors">Shop</Link></li>
-            <li><Link to="/cart" className="hover:text-white transition-colors">Cart</Link></li>
-            <li><Link to="/wishlist" className="hover:text-white transition-colors">Wishlist</Link></li>
+            {USEFUL_LINKS.map((l) => (
+              <li key={l.label}>
+                <FooterLink to={l.to}>{l.label}</FooterLink>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
@@ -25,9 +64,7 @@ export default function Footer() {
           <ul className="space-y-2">
             {categories.slice(0, 6).map((c) => (
               <li key={c.slug}>
-                <Link to={`/shop/${c.slug}`} className="hover:text-white transition-colors">
-                  {c.name}
-                </Link>
+                <FooterLink to={`/shop/${c.slug}`}>{c.name}</FooterLink>
               </li>
             ))}
           </ul>
