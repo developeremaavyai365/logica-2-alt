@@ -1,14 +1,25 @@
 {
   "redirects": [
     {
-      "source": "/:section(about|investor|careers|media|advertisement|basis-of-allotment|authorized-person|grievance-redressal)/:rest*",
+      "source": "/:section(about|investor|careers|media|advertisement|basis-of-allotment|authorized-person|grievance-redressal)",
       "has": [
         {
           "type": "host",
           "value": "shop.logicainfoway.com"
         }
       ],
-      "destination": "https://www.logicainfoway.com/:section/:rest*",
+      "destination": "https://www.logicainfoway.com/:section",
+      "permanent": true
+    },
+    {
+      "source": "/:section(about|investor|careers|media|advertisement|basis-of-allotment|authorized-person|grievance-redressal)/:rest+",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.logicainfoway.com"
+        }
+      ],
+      "destination": "https://www.logicainfoway.com/:section/:rest+",
       "permanent": true
     },
     {
@@ -20,6 +31,50 @@
         }
       ],
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.logicainfoway.com"
+        }
+      ],
+      "destination": "https://shop.logicainfoway.com/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:rest+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.logicainfoway.com"
+        }
+      ],
+      "destination": "https://shop.logicainfoway.com/shop/:rest+",
+      "permanent": true
+    },
+    {
+      "source": "/:section(product|cart|wishlist|checkout|orders|profile|addresses|security|login|signup|forgot-password|reset-password|verify-email|admin)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.logicainfoway.com"
+        }
+      ],
+      "destination": "https://shop.logicainfoway.com/:section",
+      "permanent": true
+    },
+    {
+      "source": "/:section(product|cart|wishlist|checkout|orders|profile|addresses|security|login|signup|forgot-password|reset-password|verify-email|admin)/:rest+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.logicainfoway.com"
+        }
+      ],
+      "destination": "https://shop.logicainfoway.com/:section/:rest+",
       "permanent": true
     },
     {
@@ -2601,23 +2656,6 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "shop.logicainfoway.com"
-        }
-      ],
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
     }
   ]
 }

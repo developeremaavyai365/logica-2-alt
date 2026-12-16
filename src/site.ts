@@ -11,10 +11,10 @@
  * (see otherSiteUrl), so a link anywhere in the code keeps working whichever
  * site it is clicked on.
  *
- * SPLIT_LIVE stays false until shop.logicainfoway.com answers. Until then the
- * company address keeps working as one combined site, exactly as before, and
- * only the shop address behaves as the shop. Switching it on also needs the
- * shop redirects in vercel.json for the company address.
+ * SPLIT_LIVE has been on since 16 Dec 2026: the company address sends every
+ * shop page to shop.logicainfoway.com (vercel.json does the same before the
+ * page loads). Turning it off makes the company address the combined site
+ * again; remove the company-host shop redirects in vercel.json with it.
  */
 
 const host = typeof location === 'undefined' ? '' : location.hostname;
@@ -27,11 +27,7 @@ export const isShopSite = host.startsWith('shop.');
 export const SHOP_ORIGIN = isLocal ? `${protocol}//shop.localhost${port}` : 'https://shop.logicainfoway.com';
 export const COMPANY_ORIGIN = isLocal ? `${protocol}//localhost${port}` : 'https://www.logicainfoway.com';
 
-/** On this computer only, `localStorage['logica-site-split'] = 'on'` tries
- *  the switched-on company site before it goes live. */
-const tryingSplit = isLocal && typeof localStorage !== 'undefined' && localStorage.getItem('logica-site-split') === 'on';
-
-export const SPLIT_LIVE = false || tryingSplit;
+export const SPLIT_LIVE = true;
 
 /** Pages that live on the shop. */
 const SHOP_PATHS =
