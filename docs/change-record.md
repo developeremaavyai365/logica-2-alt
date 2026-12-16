@@ -1,0 +1,129 @@
+# Logica Infoway website: change record
+
+Every change to the live website, its server, its domain settings or its
+product data goes in here: **what it was before, what we changed, why, who
+asked for it, and what the result was**. Newest changes are at the top.
+
+Code changes also have an exact, timestamped entry in the project's Git
+history (the "Commit" column), which nobody can quietly edit afterwards.
+
+How to read each entry:
+
+- **Before:** how things stood before the change.
+- **Change:** exactly what was changed.
+- **Result:** what was checked afterwards, and what it showed.
+- **Undo:** how to put it back if needed.
+
+All times are India time (IST).
+
+---
+
+## Snapshot: domain settings (DNS) before any change at DomainOnAir
+
+Taken on **16 Dec 2026, about 1:15 PM**, from Google's public DNS (8.8.8.8),
+*before* anyone made changes in the Eastern Logica Infoway cPanel. This is how
+the domain was found.
+
+| Record | Name | Value | What it is for |
+|---|---|---|---|
+| Nameservers | logicainfoway.com | ns789.domainonair.com, ns790.domainonair.com | DNS is managed at DomainOnAir (cPanel) |
+| A | logicainfoway.com | 216.198.79.1 | Website (Vercel) |
+| CNAME | www | 33150e9f9d0bb134.vercel-dns-017.com | Website (Vercel) |
+| CNAME | api | d57evfq0.up.railway.app | Shop server (Railway) |
+| MX | logicainfoway.com | SMTP.GOOGLE.com (priority 1) | Company email (Google) |
+| CNAME | mail | ghs.googlehosted.com | Google mail page |
+| TXT | logicainfoway.com | v=spf1 include:_spf.google.com ~all | Email sender check (SPF) |
+| TXT | logicainfoway.com | 0F4D3AB99DCE95C54189712F41E541E1 | Already there; purpose unknown, left as it is |
+| TXT | _dmarc | v=DMARC1; p=none; | Email reporting (DMARC) |
+| TXT | _vercel | vc-domain-verify=www.logicainfoway.com,03ef9a09dd4a6238a97b | Vercel ownership check for www |
+| TXT | _vercel | vc-domain-verify=logicainfoway.com,55598e2863a852aa46b5 | Vercel ownership check for the main domain |
+| A | cpanel | 66.116.199.138 | DomainOnAir server (cPanel) |
+| A | webmail | 66.116.199.138 | DomainOnAir server (webmail) |
+| — | shop | *(does not exist yet)* | — |
+
+Also found as it was: **no Google email signing record (DKIM)** at
+`google._domainkey`. We have not changed this.
+
+---
+
+## Pending: add the shop address at DomainOnAir (cPanel)
+
+- **Asked by:** Armaan, for the shop and company website split.
+- **Who makes the change:** Goutam (holds the Eastern Logica Infoway cPanel login), or Armaan with access.
+- **Before:** see the snapshot above. There is no `shop` record.
+- **Change, two records added and nothing edited or deleted:**
+  - CNAME `shop` → the value Vercel shows (begins `b53e94a6e11e815b.vercel-dns-0…`)
+  - TXT `_vercel` → the value Vercel shows (begins `vc-domain-verify=shop.logicainfoway.com,…`). This is
+    **added next to** the two existing `_vercel` records, and must not replace them.
+- **Result:** *to be filled in after the change.*
+- **Undo:** delete just those two records.
+
+---
+
+## 16 Dec 2026
+
+### ~12:42 PM: shop address added in Vercel
+- **Asked by / done by:** Armaan, in Vercel → project logica-2-alt → Settings → Domains.
+- **Before:** the project had logicainfoway.com, www.logicainfoway.com and logica-2-alt-ten.vercel.app.
+- **Change:** added `shop.logicainfoway.com` (Production).
+- **Result:** Vercel shows "Verification Required". It reports that the domain
+  is *linked to another Vercel account* (this was the case before we started)
+  and asks for the two records in the pending entry above.
+- **Undo:** remove the domain from that list.
+
+### ~12:30 PM: shop server allows the shop address
+- **Asked by:** Armaan (shop split). **Done by:** Claude, on Railway, service logica-2-alt.
+- **Before:** `CORS_ORIGINS` = https://logicainfoway.com, https://www.logicainfoway.com, http://localhost:5173
+- **Change:** added https://shop.logicainfoway.com to that list. Nothing else changed.
+- **Result:** the server answers the shop address. Checked: `access-control-allow-origin: https://shop.logicainfoway.com`. The live site was unaffected.
+- **Undo:** remove that one address from the list.
+
+### 12:28 PM and 12:36 PM: website can serve the shop on its own address
+- **Asked by:** Armaan. **Commits:** 0f2553b, 1ef15f4.
+- **Before:** one combined site at www.logicainfoway.com.
+- **Change:** the website now recognises shop.logicainfoway.com and shows the
+  shop there, with its own top bar and footer. The company address is **deliberately
+  unchanged** until the shop address works (switch `SPLIT_LIVE` in `src/site.ts`).
+- **Result:** tested on this computer on desktop and phone sizes. Checked the
+  live company site afterwards: same menu, same pages, and the shop pages still load.
+- **Undo:** revert the two commits.
+
+### 10:59 AM: product highlights in one row
+- **Asked by:** Armaan. **Commit:** 1deaec0.
+- **Before:** highlights in rows of three (3 + 2).
+- **Change:** all five side by side on computers; a sideways-swipe row on phones.
+- **Result:** checked on the live Reno16c page and at laptop and phone sizes.
+- **Undo:** revert the commit.
+
+### 10:50 AM to 10:54 AM: the shop shows only live products
+- **Asked by:** Armaan ("show only the live products"). **Commits:** b52d42d, 9fd07b8.
+- **Before:** 232 products could be shown (73 checked phones and tablets, plus 159 older laptops, printers, accessories and others).
+- **Change:** the 159 others were hidden (status INACTIVE, **not deleted**). Their
+  pages redirect to /shop. The site lists only categories that have products on
+  sale. Search hints name only products on sale.
+- **Backup taken first:** `live-before-hiding-old-products-2026-12-16.sql.gz`
+  (a full copy of the live database, 351,057 bytes).
+- **Result:** the live database has 73 ACTIVE products. The site shows only Mobile
+  Phones and Tablets. Old laptop pages go to /shop.
+- **Undo:** set those 159 products back to ACTIVE in the admin panel, or restore the backup.
+
+### Morning: product data corrections uploaded to the live shop
+- **Asked by:** Armaan, with corrections from the e-commerce team (file
+  `Logica - 21 products held back (15 Dec) (1).xlsx`).
+- **Change:** 6 MRPs corrected. Barcodes corrected for the OPPO Reno16c Starry
+  White (6942675414857) and the realme P4 Power Trans Orange (6941764486652).
+  Wording fixes. The upload's spec reading fixed (commits c259392, 7f89c1d).
+- **Result:** 73 live products. Prices, MRPs, barcodes and photos were checked on the
+  live site against the file. Each change is listed in
+  `Logica - still to fix (16 Dec).xlsx`, tab "Changes I made".
+- **Still open with the team:** the items on the "Still to fix" tab of that file.
+
+## 15 Dec 2026
+
+### 5:54 PM to 5:58 PM: old built-in phone and tablet pages retired
+- **Asked by:** Armaan (approved "Hide them all"). **Commits:** a76b99a, d44ff10.
+- **Before:** 54 older phone and tablet pages from the original site were still
+  reachable (e.g. the old Galaxy S25 Ultra page, with few photos).
+- **Change:** they are hidden. The old S25 Ultra page goes to its new listing,
+  and the others go to the Mobile Phones list.
+- **Undo:** remove those redirects from `vercel.json` and set the products back to ACTIVE.
