@@ -8,7 +8,7 @@
           "value": "shop.logicainfoway.com"
         }
       ],
-      "destination": "https://logicainfoway.com/:section/:rest*",
+      "destination": "https://www.logicainfoway.com/:section/:rest*",
       "permanent": true
     },
     {

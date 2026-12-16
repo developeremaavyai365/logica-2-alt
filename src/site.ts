@@ -4,7 +4,7 @@
  * One build serves both addresses, and the address decides:
  *   - shop.logicainfoway.com → the shop: products, cart, account, checkout,
  *     and the admin panel. Its home page is the shop.
- *   - logicainfoway.com      → the company site: About, Investor Relations,
+ *   - www.logicainfoway.com  → the company site: About, Investor Relations,
  *     Careers, Contact.
  *
  * A page that belongs to the other site is sent there with the same path
@@ -25,7 +25,7 @@ const protocol = typeof location === 'undefined' ? 'https:' : location.protocol;
 export const isShopSite = host.startsWith('shop.');
 
 export const SHOP_ORIGIN = isLocal ? `${protocol}//shop.localhost${port}` : 'https://shop.logicainfoway.com';
-export const COMPANY_ORIGIN = isLocal ? `${protocol}//localhost${port}` : 'https://logicainfoway.com';
+export const COMPANY_ORIGIN = isLocal ? `${protocol}//localhost${port}` : 'https://www.logicainfoway.com';
 
 /** On this computer only, `localStorage['logica-site-split'] = 'on'` tries
  *  the switched-on company site before it goes live. */
