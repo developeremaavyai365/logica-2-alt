@@ -48,6 +48,26 @@ Also found as it was: **no Google email signing record (DKIM)** at
 
 ## 16 Dec 2026
 
+### ~3:30 PM: switch-over, the shop moves to shop.logicainfoway.com
+- **Asked by:** Armaan ("Switch it over"). **Commit:** cf3c378. **Server change:** Railway, service logica-2-alt.
+- **Before:**
+  - www.logicainfoway.com was one combined site, with the shop, cart and login in its menu.
+  - shop.logicainfoway.com worked but was hidden from search engines.
+  - Order and account emails linked to https://logicainfoway.com.
+- **Change:**
+  - The company site's menu and footer have a **Shop online** button. The cart, wishlist and login are no longer on it.
+  - On www.logicainfoway.com, every shop page (/shop, /shop/…, /product/…, /cart, /wishlist, /checkout, /orders, /profile, /addresses, /security, /login, /signup, /forgot-password, /reset-password, /verify-email, /admin) **permanently redirects** to the same page on shop.logicainfoway.com. /shop goes to the shop home, and filters such as ?brand= are kept.
+  - The shop address may now be listed by search engines (the noindex header was removed).
+  - Railway `FRONTEND_URL`: https://logicainfoway.com → **https://shop.logicainfoway.com**. Links in order and account emails (verify email, reset password, order pages) now open the shop. The server redeployed at 3:25 PM, status SUCCESS.
+- **Result (checked ~3:35 PM):**
+  - The company home, About and Investor Relations load normally, with the new menu and the "Shop online" button.
+  - Old links checked: /shop, /shop?brand=Apple, /shop/mobile-phones, a product page, /cart, /login, /reset-password?token=…, /admin/products and an old retired product page. Each lands on the right page of the shop.
+  - Clicking a Shop button on the company home page opens the shop.
+  - On the shop address, /about and /investor/… go to www.logicainfoway.com.
+  - The shop server's catalogue answers normally.
+- **Known side effect:** carts are saved per address, so items left in a cart on the old address don't appear on the shop. Logins carry over.
+- **Undo:** set `SPLIT_LIVE = false` in src/site.ts, remove the www-host shop redirects at the top of vercel.json, and set `FRONTEND_URL` back to https://logicainfoway.com.
+
 ### ~3:20 PM: shop address added at DomainOnAir (cPanel)
 - **Asked by:** Armaan, for the shop and company website split.
 - **Done by:** Armaan, in the cPanel of account `logicainfoway` (server 66.116.199.138) → Zone Editor → logicainfoway.com. Login details from Goutam.
