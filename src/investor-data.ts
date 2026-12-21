@@ -1121,6 +1121,17 @@ export const PROSPECTUS_DOC: AnnualReport = {
  *  documents (Regulation 30/57/74 disclosures, trading-window closures,
  *  MD&A submissions, etc.), newest first. */
 export const COMPLIANCE_DISCLOSURES: AnnualReport[] = [
+  /* Regulation 30 intimation of the resignation of Mr. Rakesh Kumar Goel
+     (DIN 00320923), Non-Executive Non-Independent Director, effective from
+     the close of business on 31.12.2026; letter to BSE dated 20.12.2026,
+     with Annexure A, the resignation letter and his email. Titled from the
+     letter's subject line. */
+  {
+    title: "Intimation under Regulation 30 (LODR) — Resignation of Mr. Rakesh Kumar Goel, Non-Executive Non-Independent Director",
+    year: "2026-27",
+    date: "2026-12-20",
+    url: "/investor/compliance-disclosures/intimation-under-regulation-30-lodr-resignation-of-non-executive-director-20-12-2026.pdf",
+  },
   /* Investor presentation on the unaudited results for the half year ended
      30.09.2026 (H1 FY27), filed under Regulation 30; letter to BSE dated
      20.11.2026. Named like the previous year's "Announcement under
