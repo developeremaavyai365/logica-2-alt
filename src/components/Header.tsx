@@ -93,8 +93,15 @@ export default function Header() {
             xl there is not room to centre them clear of that group, so they
             sit just before it instead. Each is a plain link, no dropdown: the
             shop's sub-categories sit under its search bar, and About and
-            Investor Relations keep their sections as tabs on the page. */}
-        <div className="mr-4 hidden items-center gap-7 lg:flex xl:absolute xl:left-1/2 xl:mr-0 xl:-translate-x-1/2 xl:gap-9">
+            Investor Relations keep their sections as tabs on the page. The
+            company site has only the Shop online button on the right, so its
+            links fit in the centre from lg up: on a laptop screen, or a wider
+            one zoomed in, they would otherwise bunch up against the button. */}
+        <div
+          className={`mr-4 hidden items-center gap-7 lg:flex xl:absolute xl:left-1/2 xl:mr-0 xl:-translate-x-1/2 xl:gap-9 ${
+            SITE === 'company' ? 'lg:absolute lg:left-1/2 lg:mr-0 lg:-translate-x-1/2' : ''
+          }`}
+        >
           {NAV_ITEMS.map((item) => (
             <NavTo key={item.to} to={item.to} className={`${NAV_LINK} whitespace-nowrap`}>
               {item.label}
