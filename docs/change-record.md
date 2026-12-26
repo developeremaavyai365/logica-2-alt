@@ -46,6 +46,21 @@ Also found as it was: **no Google email signing record (DKIM)** at
 
 ---
 
+## 26 Dec 2026
+
+### 10:35 AM: board meeting outcome of 24 December added
+- **Asked by:** Armaan ("upload the outcome under announcement and board meeting both"). **Commit:** bbf351c.
+- **Before:** the newest entry under Board Meeting was the outcome of
+  14 November 2026, and under Corporate Announcement the director resignation
+  of 20 December 2026.
+- **Change:** the signed 6-page PDF "Outcome of the Board Meeting held on
+  Thursday, December 24, 2026" was uploaded once and listed at the top of both
+  sections. Nothing else changed.
+- **Result:** checked on www.logicainfoway.com at 10:37 AM: it is first in both
+  lists, and the PDF that opens is identical to the file supplied. The website
+  and the shop pages respond.
+- **Undo:** revert the commit.
+
 ## 16 Dec 2026
 
 ### ~3:30 PM: switch-over, the shop moves to shop.logicainfoway.com
