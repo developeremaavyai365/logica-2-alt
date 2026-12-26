@@ -135,6 +135,18 @@ export interface FiscalYearFolder {
  *  have the actual filed documents. */
 export const BOARD_MEETING_NOTICES: AnnualReport[] = [
   {
+    // Regulation 30 outcome of the 24.12.2026 meeting: approved moving the
+    // shares from BSE SME to the BSE Main Board and a direct listing on the
+    // NSE Main Board, director reappointments (Annexure A), material related
+    // party transactions with Emaavy Retail, the restated financial results,
+    // the reconstituted committees, and the postal ballot with its e-voting
+    // dates. The same file is listed under Corporate Announcement.
+    title: "Outcome of Board Meeting — December 24, 2026",
+    year: "2026-27",
+    date: "2026-12-24",
+    url: "/investor/board-meetings/outcome-of-board-meeting-24-12-2026.pdf",
+  },
+  {
     // Regulation 30/33 outcome of the 14.11.2026 meeting: approved the
     // unaudited results for the half year ended 30.09.2026 (with the limited
     // review report), the statement of deviation, the RPT statement, the
@@ -1121,6 +1133,14 @@ export const PROSPECTUS_DOC: AnnualReport = {
  *  documents (Regulation 30/57/74 disclosures, trading-window closures,
  *  MD&A submissions, etc.), newest first. */
 export const COMPLIANCE_DISCLOSURES: AnnualReport[] = [
+  /* Regulation 30 outcome of the board meeting of 24.12.2026; letter to BSE
+     of the same date. The same file is listed under Board Meeting. */
+  {
+    title: "Outcome of Board Meeting — December 24, 2026",
+    year: "2026-27",
+    date: "2026-12-24",
+    url: "/investor/board-meetings/outcome-of-board-meeting-24-12-2026.pdf",
+  },
   /* Regulation 30 intimation of the resignation of Mr. Rakesh Kumar Goel
      (DIN 00320923), Non-Executive Non-Independent Director, effective from
      the close of business on 31.12.2026; letter to BSE dated 20.12.2026,
